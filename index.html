@@ -1,847 +1,159 @@
 
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#230914">
-<title>BATTY | عالم بطتي ♡</title>
+function celebrate(){
+ const area=document.getElementById("celebration");
+ const finalMessage=document.getElementById("finalMessage");
+ const button=area.querySelector("button");
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+ // منع تكرار الاحتفال عند الضغط أكثر من مرة
+ if(area.dataset.celebrated==="yes") return;
+ area.dataset.celebrated="yes";
 
-<style>
-:root{
-  --wine:#230914;
-  --wine2:#3b1025;
-  --cherry:#641c3b;
-  --rose:#d98ba7;
-  --pink:#f2c5d5;
-  --gold:#d8b36a;
-  --cream:#fff5e9;
-  --muted:#d9bdc8;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  color:var(--cream);
-  background:
-    radial-gradient(ellipse at 50% 0%,#61203e 0%,transparent 42%),
-    linear-gradient(145deg,#160711,#2a0b1b 48%,#13060e);
-  font-family:'Cairo',sans-serif;
-  overflow-x:hidden;
-}
-button{font-family:inherit;cursor:pointer}
-button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
-.gold{color:var(--gold)}
-.hidden{display:none!important}
-section{padding:85px 20px;position:relative}
-.container{width:min(1050px,100%);margin:auto}
-.eyebrow{
-  color:var(--gold);letter-spacing:3px;font-size:12px;
-  text-transform:uppercase;text-align:center
-}
-.section-title{
-  font-family:'Amiri',serif;font-size:clamp(34px,7vw,54px);
-  text-align:center;color:var(--cream);margin:8px 0 14px
-}
-.section-subtitle{
-  color:var(--muted);text-align:center;max-width:650px;
-  margin:0 auto 38px;line-height:2
-}
-.gold-line{
-  width:90px;height:1px;margin:18px auto 28px;
-  background:linear-gradient(90deg,transparent,var(--gold),transparent)
-}
-.glass{
-  background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025));
-  border:1px solid rgba(216,179,106,.25);
-  box-shadow:0 20px 60px #09030966,inset 0 1px #ffffff12;
-  backdrop-filter:blur(14px);
-  border-radius:25px
-}
-.primary-btn,.secondary-btn{
-  border:1px solid var(--gold);border-radius:50px;
-  padding:13px 27px;font-weight:700;transition:.3s
-}
-.primary-btn{
-  color:#28101b;
-  background:linear-gradient(120deg,#f3dca5,#c99b4e)
-}
-.secondary-btn{
-  color:var(--cream);background:#ffffff0b
-}
-.primary-btn:hover,.secondary-btn:hover{
-  transform:translateY(-3px);box-shadow:0 10px 30px #d8b36a35
-}
-.ornament{color:var(--gold);letter-spacing:8px;text-align:center}
+ area.classList.add("is-celebrating");
 
-/* خلفية النجوم */
-#starfield{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.star{
-  position:absolute;width:2px;height:2px;border-radius:50%;
-  background:#fff1ce;opacity:.6;animation:twinkle 3s infinite alternate
-}
-@keyframes twinkle{to{opacity:.15;transform:scale(.5)}}
-
-/* شاشة الدخول */
-#loginScreen{
-  position:fixed;inset:0;z-index:1000;
-  display:grid;place-items:center;padding:22px;
-  background:
-    radial-gradient(circle at 50% 35%,#65213f 0%,transparent 48%),
-    linear-gradient(145deg,#10050c,#2b0c1d 60%,#12060d);
-  transition:opacity 1s,visibility 1s
-}
-.login-card{
-  width:min(440px,100%);padding:42px 28px;text-align:center;
-  position:relative;overflow:hidden
-}
-.login-card:before{
-  content:"";position:absolute;inset:9px;border:1px solid #d8b36a55;
-  border-radius:19px;pointer-events:none
-}
-.login-crown{font-size:44px;color:var(--gold)}
-.login-title{
-  font-family:'Amiri',serif;font-size:49px;color:var(--gold);
-  margin:8px 0 0;letter-spacing:4px
-}
-.login-sub{color:var(--pink);margin:0 0 28px}
-#passwordInput{
-  width:100%;padding:15px 18px;border-radius:50px;
-  border:1px solid #d8b36a77;background:#180811;color:white;
-  text-align:center;font-size:18px;outline:none;margin-bottom:16px
-}
-#passwordInput:focus{border-color:var(--gold);box-shadow:0 0 20px #d8b36a22}
-.login-note{font-size:12px;color:#c8aab8;margin-top:20px}
-#errorMessage{color:#ff9bb3;min-height:25px;font-size:13px}
-
-/* الافتتاحية والستائر */
-#mainSite{position:relative;z-index:1}
-#intro{
-  min-height:100svh;display:grid;place-items:center;text-align:center;
-  padding:100px 20px 70px;overflow:hidden
-}
-.curtain{
-  position:absolute;top:0;bottom:0;width:51%;z-index:5;
-  background:linear-gradient(90deg,#16050e,#4a102c 55%,#230914);
-  box-shadow:inset 0 0 45px #0008;
-  transition:transform 2.3s cubic-bezier(.7,0,.2,1)
-}
-.curtain.left{left:0;border-right:2px solid #d8b36a55}
-.curtain.right{right:0;border-left:2px solid #d8b36a55}
-#intro.open .curtain.left{transform:translateX(-105%)}
-#intro.open .curtain.right{transform:translateX(105%)}
-.intro-content{position:relative;z-index:2;max-width:850px}
-.intro-rose{font-size:65px;filter:drop-shadow(0 0 25px #e68bab)}
-.intro-kicker{color:var(--gold);letter-spacing:5px;font-size:12px}
-.intro-title{
-  font-family:'Amiri',serif;font-size:clamp(65px,14vw,120px);
-  color:#f6d9e3;line-height:1.1;margin:12px 0;
-  text-shadow:0 0 40px #e68bab55
-}
-.intro-arabic{font-size:clamp(19px,4vw,26px);color:var(--pink)}
-.intro-date{color:var(--gold);letter-spacing:3px;margin:25px 0}
-#openCurtains{margin-top:18px;position:relative;z-index:8}
-#intro.open #openCurtains{opacity:0;pointer-events:none;transition:opacity .4s}
-
-/* شريط التنقل */
-.top-nav{
-  position:sticky;top:0;z-index:50;padding:10px 12px;
-  background:#190812d9;backdrop-filter:blur(15px);
-  border-bottom:1px solid #d8b36a22
-}
-.nav-inner{
-  display:flex;justify-content:center;gap:9px;flex-wrap:wrap
-}
-.nav-inner a{
-  text-decoration:none;color:#f4dce5;font-size:12px;
-  padding:7px 12px;border-radius:30px;border:1px solid transparent
-}
-.nav-inner a:hover{border-color:#d8b36a66;color:var(--gold)}
-
-/* المحتوى */
-.welcome-card{
-  max-width:850px;margin:auto;padding:35px;text-align:center
-}
-.welcome-card h2{font-family:'Amiri',serif;font-size:42px;color:var(--gold)}
-.welcome-card p{line-height:2.2;color:#f1dce5}
-.next-wrap{text-align:center;margin-top:25px}
-
-.love-letter{
-  max-width:850px;margin:auto;padding:35px;
-  line-height:2.4;font-size:17px;color:#f4e3e9
-}
-.love-letter p{margin:0 0 17px}
-.signature{color:var(--gold);text-align:left;font-family:'Amiri',serif;font-size:25px}
-
-/* ختم الشمع */
-.seal-area{text-align:center;padding:30px 10px}
-.wax-seal{
-  width:150px;height:150px;border-radius:50%;margin:20px auto;
-  display:grid;place-items:center;position:relative;
-  color:#f5d99c;
-  background:radial-gradient(circle at 35% 28%,#a83c5d,#64142f 55%,#350817);
-  border:5px ridge #a76a43;
-  box-shadow:0 0 0 5px #3d1024,0 0 0 7px #d8b36a77,0 12px 35px #0008;
-  font-family:'Amiri',serif;font-weight:bold;line-height:1.5;
-  cursor:pointer;transition:transform .5s,opacity .5s
-}
-.wax-seal:before{content:"";position:absolute;inset:10px;border:1px solid #e4bd7d88;border-radius:50%}
-.wax-seal span{position:relative;font-size:17px}
-.wax-seal.broken{transform:scale(1.5) rotate(20deg);opacity:0;pointer-events:none}
-#sealedMessage{
-  max-width:650px;margin:25px auto;padding:30px;
-  display:none;line-height:2.3;color:#f6e4e9
-}
-#sealedMessage.show{display:block;animation:rise .9s both}
-@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
-
-/* صندوق الذكريات */
-.memory-box{
-  max-width:720px;margin:auto;padding:35px;text-align:center;
-  cursor:pointer;transition:.4s
-}
-.memory-box:hover{transform:translateY(-5px)}
-.gift-icon{font-size:75px;display:block;filter:drop-shadow(0 0 20px #e7a4bd)}
-#memoryReveal{display:none;line-height:2.2;color:var(--pink);margin-top:20px}
-#memoryReveal.show{display:block;animation:rise .8s both}
-
-/* سماء الأمنيات */
-.wish-area{max-width:850px;margin:auto;padding:30px;text-align:center}
-.wish-stars{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin:25px 0}
-.wish-star{
-  border:1px solid #d8b36a66;background:#ffffff0b;color:var(--gold);
-  width:58px;height:58px;border-radius:50%;font-size:25px;transition:.3s
-}
-.wish-star:hover{transform:scale(1.15);background:#d8b36a22}
-#wishText{min-height:70px;color:var(--pink);line-height:2}
-
-/* العداد */
-.counter-grid{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:13px;
-  max-width:750px;margin:30px auto
-}
-.counter-box{padding:22px 8px;text-align:center}
-.counter-number{font-size:clamp(27px,6vw,45px);color:var(--gold);font-weight:800}
-.counter-label{font-size:13px;color:var(--pink)}
-.counter-caption{text-align:center;color:var(--muted);line-height:2}
-
-/* الموسيقى */
-.music-card{max-width:720px;margin:auto;padding:30px;text-align:center}
-.music-disc{
-  width:110px;height:110px;border-radius:50%;margin:10px auto 20px;
-  display:grid;place-items:center;font-size:40px;
-  background:radial-gradient(circle,#e9c5d0 0 8%,#32101f 10% 30%,#09060a 32% 100%);
-  border:4px solid #d8b36a77;box-shadow:0 0 35px #e68bab33;
-  animation:spin 8s linear infinite;animation-play-state:paused
-}
-.music-disc.playing{animation-play-state:running}
-@keyframes spin{to{transform:rotate(360deg)}}
-.wave{display:flex;align-items:center;justify-content:center;gap:5px;height:40px;margin:15px}
-.wave i{width:4px;height:10px;border-radius:5px;background:var(--gold)}
-.wave.active i{animation:wave .7s ease-in-out infinite alternate}
-.wave i:nth-child(2n){animation-delay:.2s}
-.wave i:nth-child(3n){animation-delay:.4s}
-@keyframes wave{to{height:34px}}
-.music-note{font-size:12px;color:var(--muted);line-height:2}
-
-/* الاحتفال النهائي */
-#finale{overflow:hidden;padding-bottom:120px}
-.final-card{
-  max-width:900px;margin:auto;padding:45px 24px;text-align:center;
-  position:relative;overflow:hidden
-}
-.final-card:before{
-  content:"";position:absolute;inset:12px;border:1px solid #d8b36a55;
-  border-radius:20px;pointer-events:none
-}
-.final-crown{font-size:42px;color:var(--gold)}
-.final-heading{font-family:'Amiri',serif;font-size:clamp(36px,7vw,60px);color:var(--gold)}
-.final-intro{color:var(--pink);line-height:2}
-#surpriseBtn{margin:25px 0 10px}
-#celebration{
-  position:relative;min-height:100px;margin:15px auto 0;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  overflow:visible
-}
-#celebrationStage{
-  position:relative;width:100%;height:280px;overflow:hidden;
-  pointer-events:none
-}
-.celebration-flower{
-  position:absolute;bottom:-20px;font-size:clamp(42px,10vw,75px);
-  transform:translateY(40px) scale(.2) rotate(-25deg);
-  opacity:0;filter:drop-shadow(0 0 15px #ff9dbd);
-  animation:flowerBloom 2.3s cubic-bezier(.2,.8,.2,1) forwards
-}
-@keyframes flowerBloom{
-  25%{opacity:1;transform:translateY(-100px) scale(1.15) rotate(12deg)}
-  60%{transform:translateY(-130px) scale(1) rotate(-8deg)}
-  100%{opacity:1;transform:translateY(-125px) scale(1) rotate(0)}
-}
-.flying-petal{
-  position:fixed;z-index:9999;top:105vh;left:50%;
-  pointer-events:none;opacity:0;
-  animation:petalFlight var(--duration) ease-in forwards;
-  filter:drop-shadow(0 0 8px #f29cbd)
-}
-@keyframes petalFlight{
-  0%{opacity:0;transform:translate3d(0,0,0) rotate(0deg) scale(.6)}
-  12%{opacity:1}
-  75%{opacity:.9}
-  100%{opacity:0;transform:translate3d(var(--drift),-125vh,0) rotate(var(--spin)) scale(1.2)}
-}
-.flying-heart{
-  position:fixed;z-index:9999;bottom:-50px;pointer-events:none;
-  animation:heartFlight var(--duration) ease-out forwards;
-  filter:drop-shadow(0 0 12px #ff8eb6)
-}
-@keyframes heartFlight{
-  0%{opacity:0;transform:translateY(0) scale(.5)}
-  15%{opacity:1}
-  100%{opacity:0;transform:translate(var(--drift),-115vh) scale(1.5) rotate(25deg)}
-}
-.sparkle{
-  position:fixed;z-index:9999;pointer-events:none;
-  animation:sparklePop 1.8s ease-out forwards
-}
-@keyframes sparklePop{
-  0%{opacity:0;transform:scale(0)}
-  30%{opacity:1;transform:scale(1.4)}
-  100%{opacity:0;transform:scale(.2) translateY(-40px)}
-}
-.final-message{
-  opacity:0;transform:translateY(20px);
-  transition:opacity 1.5s,transform 1.5s;
-  color:#ffe7ef;line-height:2.4;font-family:'Amiri',serif;
-  font-size:clamp(23px,5vw,34px);padding:10px
-}
-.final-message.visible{opacity:1;transform:none}
-.final-signature{color:var(--gold);font-size:19px;margin-top:12px}
-.footer{text-align:center;color:#c9a9b7;padding:30px 15px;font-size:13px}
-.footer span{color:var(--gold)}
-
-/* ورود الأقسام */
-.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s}
-.reveal.visible{opacity:1;transform:none}
-@media(max-width:600px){
-  section{padding:65px 15px}
-  .counter-grid{grid-template-columns:repeat(2,1fr)}
-  .love-letter{padding:25px 20px;font-size:15px}
-  .nav-inner{gap:3px}
-  .nav-inner a{font-size:10px;padding:6px 8px}
-  .final-card{padding:35px 18px}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
-}
-</style>
-</head>
-
-<body>
-<div id="starfield"></div>
-
-<!-- شاشة كلمة السر -->
-<div id="loginScreen">
-  <div class="login-card glass">
-    <div class="login-crown">♛</div>
-    <div class="login-title">BATTY</div>
-    <p class="login-sub">A little kingdom made with love</p>
-    <p>المملكة دي ليكي وحدك يا بطتي</p>
-    <input id="passwordInput" type="password" placeholder="Enter the secret key" autocomplete="off">
-    <div id="errorMessage"></div>
-    <button class="primary-btn" id="loginButton">افتحي مملكتك ♡</button>
-    <div class="login-note">A secret place • A special story</div>
-  </div>
-</div>
-
-<main id="mainSite" class="hidden">
-
-<!-- الافتتاحية -->
-<section id="intro">
-  <div class="curtain left"></div>
-  <div class="curtain right"></div>
-  <div class="intro-content">
-    <div class="intro-rose">🌹</div>
-    <div class="intro-kicker">WELCOME TO YOUR KINGDOM</div>
-    <h1 class="intro-title">BATTY</h1>
-    <div class="intro-arabic">بطتي... حكاية جميلة تستحق عالمًا كاملًا</div>
-    <div class="intro-date">19 APRIL • FOREVER IN OUR STORY</div>
-    <button class="primary-btn" id="openCurtains">افتحي أبواب المملكة ✨</button>
-  </div>
-</section>
-
-<nav class="top-nav">
-  <div class="nav-inner">
-    <a href="#welcome">البداية</a>
-    <a href="#letter">الرسالة</a>
-    <a href="#seal">الجواب</a>
-    <a href="#memories">الذكريات</a>
-    <a href="#wishes">الأمنيات</a>
-    <a href="#counter">العداد</a>
-    <a href="#music">الموسيقى</a>
-    <a href="#finale">النهاية</a>
-  </div>
-</nav>
-
-<!-- الترحيب -->
-<section id="welcome">
-  <div class="container reveal">
-    <div class="eyebrow">CHAPTER 01 • THE BEGINNING</div>
-    <div class="gold-line"></div>
-    <div class="welcome-card glass">
-      <div class="ornament">✦ ❀ ✦</div>
-      <h2>بحبك يا بطتي ❤️</h2>
-      <p>
-        أهلًا بيكي في عالمك الصغير...
-        عالم اتعمل علشان يفضل يفكرك إنك شخص غالي،
-        وإن وجودك في الحكاية دي ليه مكانة خاصة.
-      </p>
-      <p>كل تفصيلة هنا ليها معنى، وكل ركن معمول بمحبة.</p>
-      <div class="next-wrap">
-        <button class="primary-btn" onclick="document.getElementById('letter').scrollIntoView({behavior:'smooth'})">
-          نكمل الحكاية؟ ←
-        </button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- الرسالة الكبيرة -->
-<section id="letter">
-  <div class="container reveal">
-    <div class="eyebrow">CHAPTER 02 • WORDS FROM THE HEART</div>
-    <h2 class="section-title">كلمتين من قلبي ليكي</h2>
-    <div class="gold-line"></div>
-    <div class="love-letter glass">
-      <p>حبيت أكتبلك كام كلمة كده يا بطتي 😂❤️</p>
-      <p>
-        يمكن الكلام مهما كان كتير مش هيعرف يوصف اللي جوايا،
-        ويمكن لو فضلت أقولك بحبك لحد بكرة مش هقدر أوصلك
-        حتى جزء صغير من قد إيه إنتِ غالية عندي.
-      </p>
-      <p>
-        وجودك في حياتي حاجة جميلة، ومكانتك عندي مش شبه أي حاجة.
-        إنتِ ليكي مكان خاص، ومهما حاولت أوصفه مش هعرف أدي الكلام حقه.
-      </p>
-      <p>
-        نفسي نفضل دايمًا سند لبعض، ونفضل نعدّي الأيام الحلوة
-        والصعبة وإحنا بنشجع بعض. ودايمًا أحب أشوفك مبسوطة،
-        وبتحققي كل حاجة نفسك فيها، وتوصلي لكل حلم بتحلمي بيه.
-      </p>
-      <p>
-        ولو في يوم زعلتك أو قصّرت معاكي، فحقك عليا.
-        مش قصدي أبدًا أكون سبب في زعلك، وبتمنى دايمًا
-        نعرف نفهم بعض ونحل أي حاجة بهدوء.
-      </p>
-      <p>
-        عايزك تعرفي إنك تستاهلي كل خير، وإن أحلامك مهمة،
-        وإن تعبك ومجهودك يستاهلوا إنك تفرحي باللي بتوصليله.
-        خليكي دايمًا واثقة في نفسك، ومتتنازليش عن الحاجات
-        الجميلة اللي نفسك تحققيها.
-      </p>
-      <p>
-        أتمنى نفضل فاكرين الأيام الحلوة، ونصنع ذكريات أكتر،
-        ونضحك على تفاصيل صغيرة بعد سنين ونفتكرها بمحبة.
-      </p>
-      <p>
-        ربنا يفرّح قلبك، ويكتبلك الخير في كل خطوة،
-        ويحققلك اللي بتتمنيه، ويخلّي أيامك مليانة راحة وفرحة.
-      </p>
-      <p>ربنا يخلينا لبعض، وتفضل حكايتنا مليانة حاجات حلوة ❤️</p>
-      <div class="signature">من محمد ♡</div>
-    </div>
-  </div>
-</section>
-
-<!-- ختم الشمع -->
-<section id="seal">
-  <div class="container reveal">
-    <div class="eyebrow">CHAPTER 03 • A SECRET LETTER</div>
-    <h2 class="section-title">جواب مختوم ليكي</h2>
-    <p class="section-subtitle">في رسالة صغيرة مستنياكي... اضغطي على الختم علشان تفتحيها.</p>
-    <div class="seal-area">
-      <div class="wax-seal" id="waxSeal">
-        <span>محمد ♡ مريم<br>حكاية حب</span>
-      </div>
-      <div style="color:var(--muted);font-size:13px">اضغطي على الختم لفتح الرسالة</div>
-      <div id="sealedMessage" class="glass">
-        <div class="ornament">❦</div>
-        <h3 style="font-family:'Amiri',serif;color:var(--gold);font-size:30px">إلى بطتي ❤️</h3>
-        <p>
-          أتمنى تفضلي دايمًا شايفة قيمتك، وعارفة إنك تستاهلي
-          كل حاجة جميلة. خلي عندك يقين إن بكرة ممكن يكون أجمل،
-          وإن كل خطوة صغيرة بتقربي بيها من أحلامك ليها معنى.
-        </p>
-        <p>دي رسالة بسيطة، بس وراها تمنيات كتير بالفرحة ليكي.</p>
-        <div class="signature">محمد ♡ مريم</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- صندوق الذكريات -->
-<section id="memories">
-  <div class="container reveal">
-    <div class="eyebrow">CHAPTER 04 • LITTLE TREASURES</div>
-    <h2 class="section-title">صندوق الذكريات</h2>
-    <p class="section-subtitle">كل حكاية حلوة بتبدأ بتفصيلة صغيرة.</p>
-    <div class="memory-box glass" id="memoryBox">
-      <span class="gift-icon">🎁</span>
-      <h3 style="font-family:'Amiri',serif;color:var(--gold);font-size:29px">هدية صغيرة ليكي</h3>
-      <p>اضغطي هنا وافتحي صندوقك</p>
-      <div id="memoryReveal">
-        <div class="ornament">✧ ✧ ✧</div>
-        <p>
-          أتمنى كل ذكرى جاية تكون أجمل من اللي قبلها،
-          وكل يوم جديد يحمل معاكي سبب للضحك والفرحة.
-        </p>
-        <p>وأتمنى نفضل نضيف لحكايتنا تفاصيل تستاهل تتحكي ❤️</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- سماء الأمنيات -->
-<section id="wishes">
-  <div class="container reveal">
-    <div class="eyebrow">CHAPTER 05 • THE WISHING SKY</div>
-    <h2 class="section-title">سماء الأمنيات</h2>
-    <p class="section-subtitle">اختاري نجمة وشوفي أمنية من الأمنيات اللي أتمنّاها ليكي.</p>
-    <div class="wish-area glass">
-      <div class="wish-stars">
-        <button class="wish-star" data-wish="أتمنى قلبك يفضل مطمّن، وأيامك تكون أهدى وأجمل.">✦</button>
-        <button class="wish-star" data-wish="أتمنى كل حلم تعبتي عشانه تشوفيه حقيقة قدام عينيكي.">✧</button>
-        <button class="wish-star" data-wish="أتمنى تلاقي الفرحة في أبسط تفاصيل يومك.">★</button>
-        <button class="wish-star" data-wish="أتمنى ربنا يفتحلك أبواب الخير من حيث لا تحتسبي.">✦</button>
-        <button class="wish-star" data-wish="أتمنى تفضلي فخورة بنفسك وبكل خطوة وصلتي ليها.">✧</button>
-      </div>
-      <div id="wishText">اختاري نجمة من السما ✨</div>
-    </div>
-  </div>
-</section>
-
-<!-- العداد -->
-<section id="counter">
-  <div class="container reveal">
-    <div class="eyebrow">CHAPTER 06 • EVERY SECOND MATTERS</div>
-    <h2 class="section-title">من يوم ما بدأت الحكاية</h2>
-    <p class="section-subtitle">كل ثانية بتعدّي بتضيف رقم جديد لحكايتنا.</p>
-    <div class="counter-grid">
-      <div class="counter-box glass"><div class="counter-number" id="days">0</div><div class="counter-label">يوم</div></div>
-      <div class="counter-box glass"><div class="counter-number" id="hours">00</div><div class="counter-label">ساعة</div></div>
-      <div class="counter-box glass"><div class="counter-number" id="minutes">00</div><div class="counter-label">دقيقة</div></div>
-      <div class="counter-box glass"><div class="counter-number" id="seconds">00</div><div class="counter-label">ثانية</div></div>
-    </div>
-    <p class="counter-caption">19 أبريل 2026<br><span class="gold">A DATE IN OUR STORY ♡</span></p>
-  </div>
-</section>
-
-<!-- الموسيقى -->
-<section id="music">
-  <div class="container reveal">
-    <div class="eyebrow">CHAPTER 07 • OUR SOUNDTRACK</div>
-    <h2 class="section-title">موسيقى الحكاية</h2>
-    <p class="section-subtitle">لحظة هادية وموسيقى تكمّل أجواء المملكة.</p>
-    <div class="music-card glass">
-      <div class="music-disc" id="musicDisc">♫</div>
-      <h3 style="font-family:'Amiri',serif;font-size:30px;color:var(--gold)">وانت معايا ❤️</h3>
-      <div class="wave" id="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <button class="primary-btn" id="musicButton">▶ تشغيل الأغنية</button>
-      <p class="music-note">لو التشغيل التلقائي مش متاح على جهازك، اضغطي زر التشغيل.</p>
-      <div style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">
-        <iframe id="youtubePlayer"
-          src="https://www.youtube.com/embed/EgmXTmj62ic?enablejsapi=1&playsinline=1"
-          title="Music player" allow="autoplay; encrypted-media; picture-in-picture"
-          referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- الاحتفال النهائي -->
-<section id="finale">
-  <div class="container reveal">
-    <div class="eyebrow">THE LAST CHAPTER • FOREVER A BEAUTIFUL STORY</div>
-    <h2 class="section-title">ولسه الحكاية مكملة...</h2>
-    <div class="gold-line"></div>
-
-    <div class="final-card glass">
-      <div class="final-crown">♛</div>
-      <h2 class="final-heading">إلى ملكة المملكة</h2>
-      <p class="final-intro">
-        وصلنا لآخر صفحة في الموقع...<br>
-        بس مش آخر صفحة في الحكاية.
-      </p>
-
-      <div class="ornament">✦ ❀ ✦ ❀ ✦</div>
-
-      <button class="primary-btn" id="surpriseBtn">
-        افتحي المفاجأة الأخيرة 🌹
-      </button>
-
-      <div id="celebration">
-        <div id="celebrationStage"></div>
-        <div class="final-message" id="finalMessage">
-          بحبك يا بطتي ❤️<br>
-          وهفضل أتمنى ليكي كل فرحة وكل خير،<br>
-          وأتمنى أشوف أحلامك كلها بتتحقق.
-          <div class="final-signature">محمد ♡ مريم — حكاية حب</div>
-        </div>
-      </div>
-
-      <p style="color:var(--gold);margin-top:25px;font-family:'Amiri',serif;font-size:22px">
-        ربنا يخلينا لبعض ❤️
-      </p>
-    </div>
-  </div>
-</section>
-
-<footer class="footer">
-  صُنعت بمحبة <span>♡</span> BATTY KINGDOM
-  <br>محمد ♡ مريم
-</footer>
-
-</main>
-
-<script>
-/* نجوم الخلفية */
-const starfield = document.getElementById('starfield');
-for(let i=0;i<75;i++){
-  const star=document.createElement('span');
-  star.className='star';
-  star.style.left=Math.random()*100+'%';
-  star.style.top=Math.random()*100+'%';
-  star.style.animationDelay=Math.random()*3+'s';
-  starfield.appendChild(star);
-}
-
-/* الدخول */
-const loginScreen=document.getElementById('loginScreen');
-const mainSite=document.getElementById('mainSite');
-const passwordInput=document.getElementById('passwordInput');
-const errorMessage=document.getElementById('errorMessage');
-
-function unlockSite(){
-  if(passwordInput.value==='Batty123'){
-    loginScreen.style.opacity='0';
-    loginScreen.style.visibility='hidden';
-    mainSite.classList.remove('hidden');
-    document.body.style.overflowX='hidden';
-    setTimeout(()=>loginScreen.remove(),1100);
-  }else{
-    errorMessage.textContent='كلمة السر مش صحيحة، حاولي تاني ❤️';
-    passwordInput.value='';
-    passwordInput.focus();
-  }
-}
-document.getElementById('loginButton').addEventListener('click',unlockSite);
-passwordInput.addEventListener('keydown',e=>{
-  if(e.key==='Enter')unlockSite();
-});
-
-/* فتح الستائر */
-document.getElementById('openCurtains').addEventListener('click',()=>{
-  document.getElementById('intro').classList.add('open');
-});
-
-/* إظهار الأقسام عند الوصول */
-const observer=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-    if(entry.isIntersecting){
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
-    }
-  });
-},{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-
-/* ختم الشمع */
-document.getElementById('waxSeal').addEventListener('click',function(){
-  this.classList.add('broken');
-  setTimeout(()=>{
-    document.getElementById('sealedMessage').classList.add('show');
-  },450);
-});
-
-/* صندوق الذكريات */
-document.getElementById('memoryBox').addEventListener('click',()=>{
-  document.getElementById('memoryReveal').classList.toggle('show');
-});
-
-/* الأمنيات */
-document.querySelectorAll('.wish-star').forEach(star=>{
-  star.addEventListener('click',()=>{
-    document.getElementById('wishText').textContent=star.dataset.wish;
-  });
-});
-
-/* عداد الوقت من 19 أبريل 2026 */
-function updateCounter(){
-  const start=new Date(2026,3,19,0,0,0);
-  let diff=Date.now()-start.getTime();
-  if(diff<0)diff=0;
-  const days=Math.floor(diff/86400000);
-  const hours=Math.floor((diff%86400000)/3600000);
-  const minutes=Math.floor((diff%3600000)/60000);
-  const seconds=Math.floor((diff%60000)/1000);
-  document.getElementById('days').textContent=days;
-  document.getElementById('hours').textContent=String(hours).padStart(2,'0');
-  document.getElementById('minutes').textContent=String(minutes).padStart(2,'0');
-  document.getElementById('seconds').textContent=String(seconds).padStart(2,'0');
-}
-updateCounter();
-setInterval(updateCounter,1000);
-
-/* مشغل يوتيوب */
-let musicPlaying=false;
-const youtube=document.getElementById('youtubePlayer');
-const musicButton=document.getElementById('musicButton');
-const musicDisc=document.getElementById('musicDisc');
-const wave=document.getElementById('wave');
-
-function setMusicState(playing){
-  musicPlaying=playing;
-  musicButton.textContent=playing?'Ⅱ إيقاف الأغنية':'▶ تشغيل الأغنية';
-  musicDisc.classList.toggle('playing',playing);
-  wave.classList.toggle('active',playing);
-}
-musicButton.addEventListener('click',()=>{
-  if(!musicPlaying){
-    youtube.contentWindow.postMessage(JSON.stringify({
-      event:'command',func:'playVideo',args:[]
-    }),'https://www.youtube.com');
-    setMusicState(true);
-  }else{
-    youtube.contentWindow.postMessage(JSON.stringify({
-      event:'command',func:'pauseVideo',args:[]
-    }),'https://www.youtube.com');
-    setMusicState(false);
-  }
-});
-
-/* إنشاء بتلة طائرة */
-function createFlyingPetal(){
-  const petal=document.createElement('div');
-  petal.className='flying-petal';
-  const flowers=['🌸','🌺','🌷','🌹','💮','🌼'];
-  petal.textContent=flowers[Math.floor(Math.random()*flowers.length)];
-  petal.style.left=Math.random()*100+'vw';
-  petal.style.fontSize=(18+Math.random()*28)+'px';
-  petal.style.setProperty('--duration',(5+Math.random()*5)+'s');
-  petal.style.setProperty('--drift',(Math.random()*260-130)+'px');
-  petal.style.setProperty('--spin',(Math.random()*800-400)+'deg');
-  document.body.appendChild(petal);
-  setTimeout(()=>petal.remove(),10500);
-}
-
-/* قلوب مضيئة */
-function createFlyingHeart(){
-  const heart=document.createElement('div');
-  heart.className='flying-heart';
-  heart.textContent=['💗','❤️','💕','💖'][Math.floor(Math.random()*4)];
-  heart.style.left=Math.random()*95+'vw';
-  heart.style.fontSize=(18+Math.random()*25)+'px';
-  heart.style.setProperty('--duration',(5+Math.random()*4)+'s');
-  heart.style.setProperty('--drift',(Math.random()*180-90)+'px');
-  document.body.appendChild(heart);
-  setTimeout(()=>heart.remove(),10000);
-}
-
-/* لمعات */
-function createSparkle(){
-  const sparkle=document.createElement('div');
-  sparkle.className='sparkle';
-  sparkle.textContent=['✦','✧','✨','❀'][Math.floor(Math.random()*4)];
-  sparkle.style.left=Math.random()*100+'vw';
-  sparkle.style.top=Math.random()*85+'vh';
-  sparkle.style.color='#f6d58f';
-  sparkle.style.fontSize=(15+Math.random()*22)+'px';
-  document.body.appendChild(sparkle);
-  setTimeout(()=>sparkle.remove(),1900);
-}
-
-/* الورود الكبيرة التي تتفتح */
-function bloomFlowers(){
-  const stage=document.getElementById('celebrationStage');
-  stage.innerHTML='';
-  const flowers=[
-    {emoji:'🌹',left:'12%',delay:0},
-    {emoji:'🌷',left:'30%',delay:.45},
-    {emoji:'🌸',left:'50%',delay:.9},
-    {emoji:'🌺',left:'70%',delay:1.35},
-    {emoji:'🌹',left:'88%',delay:1.8}
-  ];
-  flowers.forEach(item=>{
-    const flower=document.createElement('div');
-    flower.className='celebration-flower';
-    flower.textContent=item.emoji;
-    flower.style.left=item.left;
-    flower.style.animationDelay=item.delay+'s';
-    stage.appendChild(flower);
-  });
-}
-
-/* الاحتفال السينمائي النهائي */
-let celebrationStarted=false;
-function launchCelebration(){
-  if(celebrationStarted)return;
-  celebrationStarted=true;
-
-  const button=document.getElementById('surpriseBtn');
-  button.textContent='المفاجأة اتفتحت ❤️';
+ if(button){
+  button.textContent="المفاجأة اتفتحت ❤️";
   button.disabled=true;
-  button.style.opacity='.65';
+  button.style.opacity=".7";
+ }
 
-  bloomFlowers();
+ // إظهار الرسالة الأصلية الموجودة بالفعل
+ finalMessage.classList.remove("hidden");
 
-  /* دفعات بتلات متتالية */
-  let petalCount=0;
-  const petalTimer=setInterval(()=>{
-    for(let i=0;i<4;i++)createFlyingPetal();
-    petalCount++;
-    if(petalCount>=18)clearInterval(petalTimer);
-  },350);
+ // إضافة الخاتمة الجديدة مرة واحدة فقط
+ const loveNote=document.createElement("div");
+ loveNote.innerHTML=`
+  <p class="final-love-note">
+   بحبك يا بطتي ❤️<br>
+   وهفضل أتمنى أشوفك أسعد واحدة،
+   وأشوف كل أحلامك بتتحقق.
+  </p>
+  <p class="final-love-signature">
+   محمد ♡ مريم — حكاية حب
+  </p>
+ `;
+ finalMessage.appendChild(loveNote);
 
-  /* قلوب تصعد في السماء */
-  let heartCount=0;
-  const heartTimer=setInterval(()=>{
-    for(let i=0;i<2;i++)createFlyingHeart();
-    heartCount++;
-    if(heartCount>=15)clearInterval(heartTimer);
-  },500);
+ // ورود كبيرة تتفتح واحدة وراء الثانية
+ const flowers=["🌹","🌷","🌸","🌺","🌹","💐","🌸"];
+ flowers.forEach((flower,index)=>{
+  const item=document.createElement("span");
+  item.className="grand-flower";
+  item.textContent=flower;
+  item.style.left=(5+index*13)+"%";
+  item.style.animationDelay=(index*.35)+"s";
+  area.appendChild(item);
 
-  /* لمعات ذهبية */
-  let sparkleCount=0;
-  const sparkleTimer=setInterval(()=>{
-    for(let i=0;i<5;i++)createSparkle();
-    sparkleCount++;
-    if(sparkleCount>=12)clearInterval(sparkleTimer);
-  },450);
+  setTimeout(()=>item.remove(),9000);
+ });
 
-  /* ظهور الرسالة الختامية */
-  setTimeout(()=>{
-    document.getElementById('finalMessage').classList.add('visible');
-  },2200);
+ // بتلات طائرة من أسفل الشاشة إلى أعلاها
+ const petalSymbols=["🌸","🌷","🌹","💮","🌺","✿","❀"];
 
-  /* دفعة إضافية من البتلات */
-  setTimeout(()=>{
-    for(let i=0;i<35;i++){
-      setTimeout(createFlyingPetal,i*90);
-    }
-  },1800);
-}
-document.getElementById('surpriseBtn').addEventListener('click',launchCelebration);
+ let petalBursts=0;
+ const petalTimer=setInterval(()=>{
+  for(let i=0;i<5;i++){
+   const petal=document.createElement("span");
+   petal.className="grand-petal";
+   petal.textContent=
+    petalSymbols[Math.floor(Math.random()*petalSymbols.length)];
 
-/* حركة بتلات هادئة في الخلفية طوال الزيارة */
-setInterval(()=>{
-  if(!document.hidden && !mainSite.classList.contains('hidden')){
-    createFlyingPetal();
+   petal.style.left=Math.random()*100+"vw";
+   petal.style.fontSize=(18+Math.random()*28)+"px";
+   petal.style.setProperty(
+    "--duration",(6+Math.random()*5)+"s"
+   );
+   petal.style.setProperty(
+    "--drift",(Math.random()*280-140)+"px"
+   );
+   petal.style.setProperty(
+    "--spin",(Math.random()*900-450)+"deg"
+   );
+
+   document.body.appendChild(petal);
+   setTimeout(()=>petal.remove(),12000);
   }
-},2300);
-</script>
-</body>
-</html>
+
+  petalBursts++;
+  if(petalBursts>=18) clearInterval(petalTimer);
+ },300);
+
+ // قلوب مضيئة تصعد في الشاشة
+ let heartBursts=0;
+ const heartTimer=setInterval(()=>{
+  for(let i=0;i<3;i++){
+   const heart=document.createElement("span");
+   heart.className="grand-heart";
+   heart.textContent=["💗","❤️","💕","💖","💞"][
+    Math.floor(Math.random()*5)
+   ];
+
+   heart.style.left=Math.random()*95+"vw";
+   heart.style.fontSize=(19+Math.random()*27)+"px";
+   heart.style.setProperty(
+    "--duration",(5+Math.random()*5)+"s"
+   );
+   heart.style.setProperty(
+    "--drift",(Math.random()*200-100)+"px"
+   );
+
+   document.body.appendChild(heart);
+   setTimeout(()=>heart.remove(),11000);
+  }
+
+  heartBursts++;
+  if(heartBursts>=16) clearInterval(heartTimer);
+ },420);
+
+ // لمعات ذهبية ووردية
+ let sparkleBursts=0;
+ const sparkleTimer=setInterval(()=>{
+  for(let i=0;i<7;i++){
+   const sparkle=document.createElement("span");
+   sparkle.className="grand-sparkle";
+   sparkle.textContent=["✦","✧","✨","❀"][
+    Math.floor(Math.random()*4)
+   ];
+
+   sparkle.style.left=Math.random()*100+"vw";
+   sparkle.style.top=Math.random()*85+"vh";
+   sparkle.style.fontSize=(15+Math.random()*25)+"px";
+
+   document.body.appendChild(sparkle);
+   setTimeout(()=>sparkle.remove(),2000);
+  }
+
+  sparkleBursts++;
+  if(sparkleBursts>=13) clearInterval(sparkleTimer);
+ },400);
+
+ // ظهور كلمات النهاية تدريجيًا
+ setTimeout(()=>{
+  const note=finalMessage.querySelector(".final-love-note");
+  if(note) note.classList.add("show");
+ },1500);
+
+ // دفعة إضافية من الورود والبتلات
+ setTimeout(()=>{
+  for(let i=0;i<30;i++){
+   setTimeout(()=>{
+    const petal=document.createElement("span");
+    petal.className="grand-petal";
+    petal.textContent=["🌹","🌸","🌷","💗"][
+     Math.floor(Math.random()*4)
+    ];
+    petal.style.left=Math.random()*100+"vw";
+    petal.style.fontSize=(22+Math.random()*25)+"px";
+    petal.style.setProperty("--duration","8s");
+    petal.style.setProperty(
+     "--drift",(Math.random()*260-130)+"px"
+    );
+    petal.style.setProperty(
+     "--spin",(Math.random()*700-350)+"deg"
+    );
+
+    document.body.appendChild(petal);
+    setTimeout(()=>petal.remove(),9000);
+   },i*100);
+  }
+ },2200);
+}
