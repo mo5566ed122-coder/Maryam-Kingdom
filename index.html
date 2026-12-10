@@ -4,494 +4,516 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#3b2934">
-<title>بطتي | BATTY</title>
+<meta name="theme-color" content="#16070e">
+<title>BATTY | عالم بطتي</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root{
- --ivory:#fff8ef;
- --champagne:#f2e2d2;
- --rose:#d8a69a;
- --rose-dark:#ad7778;
- --gold:#c7a36a;
- --plum:#453541;
- --night:#251d27;
- --muted:#8b737d;
+  --bg:#16070e;
+  --bg2:#260b18;
+  --wine:#57152f;
+  --rose:#f18aaa;
+  --pink:#ffb5cc;
+  --gold:#d9b477;
+  --white:#fff1f5;
+  --muted:#c9aab5;
+  --glass:rgba(255,225,236,.07);
+  --line:rgba(255,190,213,.19);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
- margin:0;background:var(--ivory);color:var(--plum);
- font-family:'Cairo',sans-serif;overflow-x:hidden
+  margin:0;
+  background:
+    radial-gradient(ellipse at 15% 10%,#54152e66,transparent 38%),
+    radial-gradient(ellipse at 85% 45%,#7b1d4050,transparent 40%),
+    linear-gradient(145deg,#10050a,#210914 48%,#12060c);
+  color:var(--white);
+  font-family:'Cairo',sans-serif;
+  overflow-x:hidden;
 }
-button{font:inherit;cursor:pointer}
-a{color:inherit}
-#petals{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.hidden{display:none!important}
+#petals{
+  position:fixed;inset:0;pointer-events:none;
+  overflow:hidden;z-index:10;
+}
 .petal{
- position:absolute;top:-50px;animation:fall linear forwards;
- filter:drop-shadow(0 3px 5px #a86d7833)
+  position:absolute;top:-50px;
+  color:#ff9dbb;
+  opacity:.7;
+  animation:fall linear forwards;
+  text-shadow:0 0 12px #ff80ad;
 }
 @keyframes fall{
- to{transform:translate3d(var(--drift),110vh,0) rotate(720deg);opacity:.1}
+  to{transform:translate3d(var(--drift),110vh,0) rotate(650deg);opacity:0}
 }
-#gate{
- position:fixed;inset:0;z-index:50;display:grid;place-items:center;
- padding:22px;text-align:center;
- background:
- radial-gradient(ellipse at 50% 30%,#fff7ee 0%,#e8c9bd 38%,#9d737a 100%);
+.glow{
+  position:fixed;width:300px;height:300px;border-radius:50%;
+  background:#c22d6540;filter:blur(90px);
+  pointer-events:none;z-index:-1;
 }
-.gate-card{
- width:min(440px,100%);padding:38px 26px;
- border:1px solid #fff9;border-radius:30px;
- background:#fff8efdc;backdrop-filter:blur(18px);
- box-shadow:0 25px 90px #68445033
+.glow.one{top:10%;right:-150px}
+.glow.two{bottom:0;left:-150px}
+.page{width:min(1100px,92%);margin:auto}
+.gold{color:var(--gold)}
+.eyebrow{
+  color:var(--gold);letter-spacing:4px;
+  font-family:'Playfair Display',serif;
+  font-size:12px;text-transform:uppercase;
 }
-.gate-emblem{font-size:48px;color:var(--gold)}
-.english{
- font-family:'Playfair Display',serif;letter-spacing:4px;
- color:var(--rose-dark);font-size:12px
+h1,h2,h3,p{margin-top:0}
+h1,h2{font-family:'Playfair Display','Cairo',serif}
+.section{padding:90px 0}
+.section-title{text-align:center;margin-bottom:35px}
+.section-title h2{font-size:clamp(30px,6vw,48px);margin:8px 0}
+.section-title p{color:var(--muted)}
+.glass{
+  background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.025));
+  border:1px solid var(--line);
+  box-shadow:0 20px 70px #0005,inset 0 1px #ffffff12;
+  backdrop-filter:blur(16px);
+  border-radius:26px;
 }
-.gate-card h1{
- font-family:'Playfair Display',serif;font-size:45px;
- color:var(--plum);margin:12px 0
+.primary{
+  border:1px solid #f4b5c9;
+  color:#270b17;
+  background:linear-gradient(120deg,#ffd5e2,#d96b91);
+  padding:14px 28px;border-radius:40px;
+  font-weight:900;font-size:15px;
+  box-shadow:0 8px 35px #d34d7a45;
+  transition:.3s;
 }
-.gate-card p{color:#806b73;line-height:2}
-#password{
- width:100%;padding:15px;border-radius:14px;
- border:1px solid #d6b6aa;background:#fff;
- text-align:center;font-size:18px;outline:none;margin:14px 0
+.primary:hover{transform:translateY(-3px);box-shadow:0 12px 40px #e65b8b75}
+.secondary{
+  color:var(--pink);background:transparent;
+  border:1px solid var(--line);padding:12px 24px;
+  border-radius:35px;font-weight:700;
 }
-.gold-btn{
- border:0;padding:13px 29px;border-radius:40px;
- color:#fff;background:linear-gradient(120deg,#c99d83,#9d6875);
- box-shadow:0 9px 25px #9d687544;font-weight:700;
- transition:.3s
+#lockScreen{
+  min-height:100svh;display:grid;place-items:center;
+  padding:25px;position:relative;isolation:isolate;
 }
-.gold-btn:hover{transform:translateY(-3px);box-shadow:0 13px 30px #9d687566}
-#error{min-height:24px;color:#a34262;font-size:13px}
-#site{display:none}
+.lock-card{
+  width:min(460px,100%);padding:45px 30px;
+  text-align:center;position:relative;
+  overflow:hidden;
+}
+.lock-card:before{
+  content:"";position:absolute;inset:-2px;
+  background:conic-gradient(from 0deg,transparent,#e77a9e55,transparent,#d7b47755,transparent);
+  z-index:-1;filter:blur(22px);
+}
+.lock-rose{font-size:75px;display:block;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-13px) rotate(8deg)}}
+.lock-card h1{font-size:46px;margin:12px 0 0;color:var(--pink)}
+.lock-card .arabic{font-size:23px;color:var(--gold);margin-bottom:10px}
+.lock-card p{color:var(--muted);line-height:2}
+.password-wrap{margin:25px 0 15px}
+.password-wrap input{
+  width:100%;padding:16px 20px;text-align:center;
+  border-radius:40px;border:1px solid var(--line);
+  background:#12060c;color:white;font:inherit;
+  outline:none;letter-spacing:2px;
+}
+.password-wrap input:focus{border-color:var(--rose);box-shadow:0 0 20px #e77a9e33}
+#error{color:#ff9ab5;font-size:13px;min-height:22px;margin:10px 0}
+.lock-foot{font-size:12px;color:#987584}
+#mainSite{display:none}
+header{
+  position:sticky;top:0;z-index:8;
+  background:#16070edb;backdrop-filter:blur(16px);
+  border-bottom:1px solid #ffffff12;
+}
+.nav{
+  width:min(1100px,92%);margin:auto;min-height:66px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo{font-family:'Playfair Display',serif;font-size:22px;color:var(--pink);letter-spacing:2px}
+.nav small{color:var(--gold)}
 .hero{
- min-height:100svh;position:relative;display:grid;place-items:center;
- overflow:hidden;text-align:center;padding:65px 20px;
- background:
- radial-gradient(ellipse at 50% 45%,#fffaf2 0%,#f2dfd4 43%,#c99d9c 100%)
+  min-height:82svh;display:grid;place-items:center;
+  text-align:center;padding:65px 0 85px;position:relative;
 }
-.hero:before,.hero:after{
- content:"";position:absolute;width:min(85vw,600px);aspect-ratio:1;
- border:1px solid #fff9;border-radius:50%;
- animation:spin 35s linear infinite
-}
-.hero:after{width:min(65vw,440px);animation-direction:reverse}
-@keyframes spin{to{transform:rotate(360deg)}}
-.hero-content{position:relative;z-index:2;max-width:700px}
-.hero-crown{font-size:45px;color:var(--gold)}
+.hero-inner{position:relative;z-index:1}
+.hero-flowers{font-size:clamp(38px,8vw,75px);letter-spacing:10px;animation:float 5s infinite}
 .hero h1{
- font-family:'Playfair Display',serif;
- font-size:clamp(58px,12vw,112px);
- line-height:1.1;color:#634451;margin:18px 0;
- text-shadow:0 7px 30px #fff9
+  font-size:clamp(54px,12vw,105px);line-height:1.1;
+  margin:12px 0;color:var(--pink);
+  text-shadow:0 0 45px #ed6b9b55;
 }
-.hero h1 span{
- display:block;font-size:clamp(17px,4vw,25px);
- letter-spacing:7px;color:#a16f75;margin-top:15px
+.hero .arabic-title{font-size:clamp(25px,5vw,42px);color:var(--gold);font-weight:800}
+.hero p{color:var(--muted);font-size:17px;line-height:2}
+.hero .date{color:var(--gold);letter-spacing:3px;font-family:'Playfair Display',serif}
+.hero-orbit{
+  position:absolute;border:1px solid #eaa0b322;border-radius:50%;
+  width:min(75vw,650px);aspect-ratio:1;left:50%;top:50%;
+  transform:translate(-50%,-50%);pointer-events:none;
 }
-.hero p{font-size:clamp(15px,3vw,20px);color:#765d68;line-height:2}
-.hero-flower{font-size:30px;margin:20px 0}
-.scroll-hint{margin-top:35px;color:#8d6871;font-size:13px;animation:bob 2s infinite}
-@keyframes bob{50%{transform:translateY(8px)}}
-section{padding:90px 20px;max-width:1050px;margin:auto}
-.section-head{text-align:center;margin-bottom:38px}
-.section-head small{font:12px 'Playfair Display',serif;letter-spacing:4px;color:var(--rose-dark)}
-.section-head h2{font-size:clamp(27px,6vw,43px);margin:9px 0;color:#614451}
-.section-head p{color:var(--muted);font-size:14px}
-.panel{
- padding:clamp(23px,5vw,48px);border-radius:27px;
- border:1px solid #d8b5a766;
- background:linear-gradient(145deg,#fffdf9,#f7e9e1);
- box-shadow:0 18px 55px #77515b13
+.hero-orbit:before,.hero-orbit:after{
+  content:"";position:absolute;border:1px solid #eaa0b322;border-radius:50%;
+  inset:9%;
 }
-.letter{text-align:center;font-size:17px;line-height:2.35;color:#65515a}
-.letter strong{color:#a66c77}
-.letter .sign{font:20px 'Playfair Display',serif;color:#b88c62;letter-spacing:2px}
-.ornament{color:var(--gold);margin:25px auto;font-size:20px}
-.gift-area{text-align:center}
+.hero-orbit:after{inset:19%}
+.content-card{padding:clamp(24px,5vw,48px);line-height:2.2}
+.content-card p{color:#f3dce5;font-size:17px}
+.quote{
+  color:var(--pink)!important;font-size:clamp(22px,4vw,31px)!important;
+  font-weight:800;text-align:center;line-height:1.9;
+}
+.divider{
+  width:100px;height:1px;margin:28px auto;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.gift-area{text-align:center;padding:30px 15px}
 .gift{
- border:0;background:none;font-size:100px;
- filter:drop-shadow(0 12px 12px #9e6b6b33);
- transition:.35s
+  font-size:100px;display:inline-block;
+  filter:drop-shadow(0 0 22px #e77a9e55);
+  transition:.5s;animation:float 3s infinite;
+  background:none;border:0;
 }
-.gift:hover{transform:scale(1.1) rotate(-7deg)}
-.gift-caption{color:#98747a;font-size:14px}
+.gift.open{transform:scale(1.2) rotate(-10deg)}
 .gift-message{
- display:none;margin-top:24px;padding:24px;border-radius:20px;
- background:#fff9f3;border:1px solid #d8b5a7;
- color:#755664;line-height:2;font-size:17px
+  max-width:650px;margin:20px auto 0;padding:25px;
+  color:var(--pink);font-size:19px;line-height:2;
 }
-.gift-message.show{display:block;animation:reveal .6s}
-@keyframes reveal{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
 .cards{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px
+  display:grid;grid-template-columns:repeat(4,1fr);gap:15px;
 }
 .secret-card{
- min-height:175px;border:1px solid #d7b7a9;
- border-radius:21px;padding:23px 15px;
- background:linear-gradient(145deg,#fffdf9,#f1ded5);
- color:#70515e;text-align:center;transition:.3s
+  min-height:150px;padding:22px 14px;text-align:center;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  cursor:pointer;transition:.3s;
 }
-.secret-card:hover{transform:translateY(-6px);box-shadow:0 14px 30px #76505b18}
-.secret-card .icon{display:block;font-size:35px;margin-bottom:12px}
-.secret-card .answer{display:none;font-size:14px;line-height:1.9;color:#9c6877}
-.secret-card.open .answer{display:block;animation:reveal .4s}
-.secret-card.open .prompt{display:none}
-.memory-grid{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px
-}
-.memory-item{
- text-align:center;padding:24px 14px;border-radius:20px;
- border:1px solid #d8b8a8;background:#fffaf5
-}
-.memory-item span{font-size:29px;display:block;margin-bottom:10px}
-.memory-item h3{font-size:16px;color:#805968;margin:0 0 8px}
-.memory-item p{font-size:13px;color:#8e7880;line-height:1.9;margin:0}
-.counter{
- display:grid;grid-template-columns:repeat(4,1fr);gap:12px;direction:ltr
-}
+.secret-card:hover{transform:translateY(-7px);border-color:#f18aaa88}
+.secret-card .symbol{font-size:32px}
+.secret-card h3{font-size:15px;color:var(--pink);margin:8px 0}
+.secret-card span:last-child{font-size:12px;color:var(--muted)}
+#secretText{margin-top:20px;padding:25px;text-align:center;color:var(--pink);line-height:2;font-size:18px}
+.details-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.detail{padding:25px;text-align:center}
+.detail b{display:block;color:var(--gold);font-size:22px;margin-bottom:8px}
+.detail p{color:var(--muted);font-size:14px;line-height:1.8}
+.counter-wrap{padding:35px}
+.counter-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .counter-box{
- padding:20px 5px;text-align:center;border-radius:18px;
- background:linear-gradient(145deg,#fffdf9,#f1dfd6);
- border:1px solid #d6b4a5
+  background:#16070e88;border:1px solid var(--line);
+  border-radius:18px;padding:22px 8px;text-align:center;
 }
 .counter-box strong{
- display:block;font:clamp(25px,6vw,39px) 'Playfair Display',serif;
- color:#a16e77
+  display:block;font-family:'Playfair Display',serif;
+  color:var(--pink);font-size:clamp(28px,5vw,46px);
 }
-.counter-box span{font-size:12px;color:#856c75}
-.counter-note{text-align:center;color:#947b81;font-size:13px;margin-top:20px}
-.words{display:flex;justify-content:center;flex-wrap:wrap;gap:13px}
-.word{
- padding:13px 23px;border-radius:40px;
- background:linear-gradient(120deg,#fffdf9,#f1ded5);
- border:1px solid #d3ad9d;color:#936774;
- box-shadow:0 5px 18px #8b606018;
- font-family:'Playfair Display','Cairo',serif;
- animation:float 4s ease-in-out infinite
+.counter-box span{color:var(--gold);font-size:13px}
+.counter-note{text-align:center;color:var(--muted);margin-top:20px}
+.english{
+  font-family:'Playfair Display',serif;direction:ltr;
+  text-align:center;color:var(--pink);
+  font-size:clamp(25px,5vw,42px);line-height:1.6;
 }
-.word:nth-child(even){animation-delay:1s}
-@keyframes float{50%{transform:translateY(-6px)}}
-.music{text-align:center}
-.music-icon{font-size:52px;color:#b58b6d}
-.music p{color:#816d76;line-height:2}
-.music iframe{width:100%;max-width:560px;aspect-ratio:16/9;border:0;border-radius:18px;margin-top:20px}
-.music-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}
-.music-actions a{display:inline-block;text-decoration:none}
-.final-note{
- text-align:center;color:#fff8ef;
- background:radial-gradient(circle at 50% 0%,#98717a,#493746 70%,#302631);
- border-radius:30px;padding:50px 25px;
- box-shadow:0 20px 60px #48333d33
+.song-box{padding:30px;text-align:center}
+.song-box p{color:var(--muted);line-height:2}
+#musicPlayer{margin:20px auto 0;max-width:560px}
+#musicPlayer iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:16px}
+footer{padding:65px 20px 35px;text-align:center;border-top:1px solid #ffffff12}
+footer .big{font-size:32px;color:var(--pink);font-weight:900}
+footer p{color:var(--muted)}
+.floating-rose{
+  position:absolute;font-size:clamp(30px,5vw,55px);
+  opacity:.65;animation:float 6s ease-in-out infinite;
 }
-.final-note h2{font-size:clamp(27px,6vw,42px);color:#f3d7c1}
-.final-note p{line-height:2.2;color:#f4e5df}
-.final-note .signature{font:22px 'Playfair Display',serif;color:#e9c9a4;margin-top:25px}
-footer{text-align:center;padding:40px 15px;color:#947d83;font-size:13px}
-footer strong{display:block;font:24px 'Playfair Display',serif;color:#a9787d;margin:10px}
-@media(max-width:520px){
- section{padding:70px 16px}
- .counter{gap:6px}
- .counter-box{padding:15px 3px}
- .counter-box span{font-size:10px}
- .letter{font-size:15px}
+.r1{top:18%;right:4%}.r2{bottom:17%;left:4%;animation-delay:1s}
+@media(max-width:750px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .details-grid{grid-template-columns:1fr}
+  .counter-grid{grid-template-columns:repeat(2,1fr)}
+  .section{padding:65px 0}
+}
+@media(max-width:390px){
+  .lock-card{padding:35px 20px}
+  .cards{gap:10px}
+  .secret-card{min-height:135px}
 }
 </style>
 </head>
 
 <body>
+<div class="glow one"></div>
+<div class="glow two"></div>
 <div id="petals"></div>
 
-<div id="gate">
- <div class="gate-card">
-  <div class="gate-emblem">✧ ♕ ✧</div>
-  <div class="english">A WORLD MADE FOR YOU</div>
-  <h1>بطتي</h1>
-  <p>في عالم صغير مستنيكي...<br>بس دخوله بكلمة سر خاصة بيكي ❤️</p>
-  <input id="password" type="password" placeholder="Enter your secret password">
-  <button class="gold-btn" onclick="unlock()">افتحي عالمكِ ✨</button>
-  <div id="error"></div>
-  <div class="english">WITH LOVE, ALWAYS</div>
- </div>
-</div>
+<!-- شاشة الدخول -->
+<section id="lockScreen">
+  <div class="lock-card glass">
+    <span class="lock-rose">🌹</span>
+    <div class="eyebrow">A LITTLE WORLD MADE FOR YOU</div>
+    <h1>BATTY</h1>
+    <div class="arabic">عالم بطتي ❤️</div>
+    <p>في عالم صغير معمول مخصوص علشانك…<br>فيه كلام كتير مستنيكي تكتشفيه.</p>
+    <div class="password-wrap">
+      <input id="password" type="password" placeholder="Enter the secret password" autocomplete="off">
+    </div>
+    <button class="primary" onclick="unlock()">افتحي عالمك ✨</button>
+    <div id="error"></div>
+    <div class="lock-foot">A PRIVATE LITTLE UNIVERSE · MADE WITH LOVE</div>
+  </div>
+</section>
 
-<div id="site">
-
-<header class="hero">
- <div class="hero-content">
-  <div class="hero-crown">✧ ♕ ✧</div>
-  <div class="english">WELCOME TO YOUR PRIVATE UNIVERSE</div>
-  <h1>بطتي<span>BATTY'S WORLD</span></h1>
-  <p>مش مجرد موقع... دي مساحة صغيرة<br>اتعملت علشان تفكرك قد إيه إنتِ غالية ❤️</p>
-  <div class="hero-flower">🌷 ✨ 🌸</div>
-  <button class="gold-btn" onclick="goTo('letter')">ابدئي رحلتكِ</button>
-  <div class="scroll-hint">اكتشفي المفاجآت ↓</div>
- </div>
+<!-- الموقع -->
+<div id="mainSite">
+<header>
+  <div class="nav">
+    <div class="logo">BATTY <span>♥</span></div>
+    <small>عالم بطتي الخاص</small>
+  </div>
 </header>
 
-<section id="letter">
- <div class="section-head">
-  <small>CHAPTER ONE</small>
-  <h2>رسالة من القلب 💌</h2>
-  <p>كلام يمكن ميكفيش اللي جوايا</p>
- </div>
- <div class="panel letter">
-  يا بطتي، ❤️<br><br>
-  عايزك تعرفي إنك غالية عندي بطريقة يمكن الكلام نفسه ميقدرش يوصفها.
-  مهما قلت بحبك، ومهما فضلت أكررها، هيفضل جوايا كلام ومشاعر أكبر من أي كلام ممكن يتقال.
-  <br><br>
-  وجودك في حياتي من الحاجات الجميلة اللي بتخليني أبتسم من قلبي.
-  بحب تفاصيلك، وضحكتك، وكلامك، وكل لحظة حلوة بتجمعنا.
-  وبحب إنك إنتِ، بطريقتك وشخصيتك وكل حاجة بتميزك.
-  <br><br>
-  نفسي أشوفك دايمًا مبسوطة وناجحة، وأفضل أشجعك في كل خطوة،
-  وأكون جنبك وقت ما تحتاجي حد يسمعك أو يطمنك.
-  وحقك عليا لو في يوم زعلتك أو قصرت معاكي،
-  أنا بتمنى دايمًا نعرف نفهم بعض ونحافظ على الحلو اللي بينا.
-  <br><br>
-  نفسي نحقق أحلامنا ونفتكر كل الأيام دي بابتسامة،
-  ونفضل نضيف ذكريات حلوة لبعض يوم ورا يوم.
-  <br><br>
-  <strong>ربنا يخليكي ليا يا بطتي، ويديم وجودك الجميل في حياتي،
-  ويكتبلك كل الخير والفرحة اللي تستاهليها. ❤️</strong>
-  <div class="ornament">✦ ❀ ✦</div>
-  <div class="sign">A MESSAGE FROM THE HEART</div>
- </div>
+<main>
+<section class="hero">
+  <div class="hero-orbit"></div>
+  <span class="floating-rose r1">🌹</span>
+  <span class="floating-rose r2">🌷</span>
+  <div class="hero-inner page">
+    <div class="hero-flowers">🌹 ✨ 🌸</div>
+    <div class="eyebrow">WELCOME TO YOUR WORLD</div>
+    <h1>BATTY</h1>
+    <div class="arabic-title">أهلًا بيكي في عالمك يا بطتي ❤️</div>
+    <p>كل تفصيلة هنا اتعملت علشان ترسم ابتسامة على وشك.</p>
+    <div class="date">19 APRIL · OUR SPECIAL STORY</div>
+    <div class="divider"></div>
+    <button class="primary" onclick="document.getElementById('letter').scrollIntoView({behavior:'smooth'})">ابدئي الحكاية ↓</button>
+  </div>
 </section>
 
-<section>
- <div class="section-head">
-  <small>CHAPTER TWO</small>
-  <h2>هدية صغيرة ليكي 🎁</h2>
-  <p>جوا الصندوق مفاجأة مستنياكي</p>
- </div>
- <div class="panel gift-area">
-  <button class="gift" onclick="openGift()" aria-label="افتحي الهدية">🎁</button>
-  <div class="gift-caption">اضغطي على الصندوق علشان تفتحيه</div>
-  <div class="gift-message" id="giftMessage">
-   إنتِ هدية جميلة في الدنيا دي، وبتمنى كل يوم تشوفي قد إيه إنتِ تستاهلي الفرح والاهتمام والحاجات الحلوة. خليكي دايمًا فخورة بنفسك يا بطتي. 🎀❤️
+<section class="section page" id="letter">
+  <div class="section-title">
+    <div class="eyebrow">CHAPTER 01</div>
+    <h2>كلام من القلب</h2>
+    <p>في حاجات كتير نفسي أقولها ليكي…</p>
   </div>
- </div>
+  <div class="content-card glass">
+    <p class="quote">بحبك يا بطتي… أكتر بكتير من أي كلام ممكن يوصف ❤️</p>
+    <div class="divider"></div>
+    <p>حبيت أكتبلك كام كلمة كده يا بطتي 😂❤️</p>
+    <p>يمكن الكلام مهما كان كتير مش هيعرف يوصل اللي جوايا، ويمكن لو فضلت أقولك بحبك لحد بكرة برضه مش هكون عرفت أوصف حتى جزء صغير من اللي حاسه ناحيتك.</p>
+    <p>إنتِ ليكي مكانة كبيرة، ووجودك في حياتي من الحاجات اللي بتفرق معايا. بحب تفاصيلك، وضحكتك، وكلامك، وحتى أبسط الحاجات اللي يمكن إنتِ متاخديش بالك منها.</p>
+    <p>بتمنى نفضل دايمًا سند لبعض، ونشجع بعض، ونحقق الحاجات الحلوة اللي بنحلم بيها. ولما يحصل بينا أي زعل، أتمنى نعرف نتكلم ونفهم بعض، لأن وجود التفاهم والاهتمام أهم من أي حاجة.</p>
+    <p>وعايزك تعرفي إنك تستاهلي كل خير وكل فرحة، وإن نجاحك وسعادتك حاجات أتمنى أشوفها دايمًا. أنا بدعمك وبشجعك، وبتمنا لك أيام جميلة مليانة راحة ونجاح.</p>
+    <p class="quote">ربنا يخليكي ليا، ويكتب لنا كل خير، ويفضل بينا الود والضحكة الحلوة ❤️</p>
+  </div>
 </section>
 
-<section>
- <div class="section-head">
-  <small>CHAPTER THREE</small>
-  <h2>رسائل مخبّية ليكي 🌷</h2>
-  <p>كل بطاقة جواها رسالة... افتحيها واحدة واحدة</p>
- </div>
- <div class="cards">
-  <button class="secret-card" onclick="flip(this)">
-   <span class="icon">🌸</span><span class="prompt">افتحي الرسالة الأولى</span>
-   <span class="answer">ربنا يخليكي ليا، ويفضل قلبك مليان فرحة وراحة بال.</span>
-  </button>
-  <button class="secret-card" onclick="flip(this)">
-   <span class="icon">💗</span><span class="prompt">افتحي الرسالة التانية</span>
-   <span class="answer">إنتِ تفصيلة جميلة في أيامي، ووجودك بيفرق أكتر مما تتخيلي.</span>
-  </button>
-  <button class="secret-card" onclick="flip(this)">
-   <span class="icon">🦋</span><span class="prompt">افتحي الرسالة التالتة</span>
-   <span class="answer">أتمنى أشوفك بتحققي كل حلم نفسك فيه، وتفضلي فخورة بنفسك.</span>
-  </button>
-  <button class="secret-card" onclick="flip(this)">
-   <span class="icon">💌</span><span class="prompt">افتحي الرسالة الرابعة</span>
-   <span class="answer">مهما كانت الأيام، أتمنى نفضل دايمًا نختار التفاهم والاهتمام.</span>
-  </button>
-  <button class="secret-card" onclick="flip(this)">
-   <span class="icon">🌹</span><span class="prompt">افتحي الرسالة الخامسة</span>
-   <span class="answer">ضحكتك من الحاجات اللي أتمنى أشوفها كل يوم.</span>
-  </button>
-  <button class="secret-card" onclick="flip(this)">
-   <span class="icon">✨</span><span class="prompt">افتحي الرسالة السادسة</span>
-   <span class="answer">ربنا يرزقك أيام تشبه جمال قلبك، ويحققلك كل اللي بتتمنيه.</span>
-  </button>
- </div>
+<section class="section page">
+  <div class="section-title">
+    <div class="eyebrow">CHAPTER 02</div>
+    <h2>هدية صغيرة ليكي</h2>
+    <p>اضغطي على الهدية واكتشفي المفاجأة 🎁</p>
+  </div>
+  <div class="glass gift-area">
+    <button class="gift" id="giftButton" onclick="openGift()" aria-label="افتحي الهدية">🎁</button>
+    <div id="giftMessage" class="gift-message hidden">
+      🌹 المفاجأة الحقيقية مش في الهدية…<br>
+      المفاجأة إن في حد حب يعمل عالم كامل علشان يشوفك مبسوطة.<br>
+      <strong>إنتِ تستاهلي الحاجات الحلوة كلها يا بطتي ❤️</strong>
+    </div>
+  </div>
 </section>
 
-<section>
- <div class="section-head">
-  <small>CHAPTER FOUR</small>
-  <h2>تفاصيل صغيرة... ومعاني كبيرة</h2>
-  <p>حاجات أتمنى تفضلي فاكراها</p>
- </div>
- <div class="memory-grid">
-  <div class="memory-item">
-   <span>🤍</span><h3>مكانتك</h3>
-   <p>ليكي مكانة جميلة ومميزة، ومفيش كلام يوصف قيمتها.</p>
+<section class="section page">
+  <div class="section-title">
+    <div class="eyebrow">CHAPTER 03</div>
+    <h2>رسائل مخبّية ليكي</h2>
+    <p>كل صندوق جواه كلمة صغيرة… اختاري واحدة ❤️</p>
   </div>
-  <div class="memory-item">
-   <span>🌷</span><h3>فرحتك</h3>
-   <p>أتمنى دايمًا تلاقي أسباب كتير تضحكي وتفرحي.</p>
+  <div class="cards">
+    <button class="secret-card glass" onclick="showSecret(0)"><span class="symbol">🌹</span><h3>رسالة حب</h3><span>اضغطي للاكتشاف</span></button>
+    <button class="secret-card glass" onclick="showSecret(1)"><span class="symbol">✨</span><h3>أمنية</h3><span>اضغطي للاكتشاف</span></button>
+    <button class="secret-card glass" onclick="showSecret(2)"><span class="symbol">💌</span><h3>كلمة ليكي</h3><span>اضغطي للاكتشاف</span></button>
+    <button class="secret-card glass" onclick="showSecret(3)"><span class="symbol">🦋</span><h3>حاجة مهمة</h3><span>اضغطي للاكتشاف</span></button>
+    <button class="secret-card glass" onclick="showSecret(4)"><span class="symbol">🌷</span><h3>ابتسامة</h3><span>اضغطي للاكتشاف</span></button>
+    <button class="secret-card glass" onclick="showSecret(5)"><span class="symbol">⭐</span><h3>حلمنا</h3><span>اضغطي للاكتشاف</span></button>
+    <button class="secret-card glass" onclick="showSecret(6)"><span class="symbol">🎀</span><h3>تفصيلة</h3><span>اضغطي للاكتشاف</span></button>
+    <button class="secret-card glass" onclick="showSecret(7)"><span class="symbol">❤️</span><h3>آخر رسالة</h3><span>اضغطي للاكتشاف</span></button>
   </div>
-  <div class="memory-item">
-   <span>🕊️</span><h3>أحلامك</h3>
-   <p>أتمنى كل خطوة تقربك من الحياة اللي بتحلمي بيها.</p>
-  </div>
-  <div class="memory-item">
-   <span>💫</span><h3>ذكرياتنا</h3>
-   <p>كل ذكرى حلوة تستاهل تتكتب وتفضل في القلب.</p>
-  </div>
- </div>
+  <div id="secretText" class="glass hidden" aria-live="polite"></div>
 </section>
 
-<section id="anniversary">
- <div class="section-head">
-  <small>CHAPTER FIVE</small>
-  <h2>من يوم ما عرفنا بعض ⏳</h2>
-  <p>كل يوم بيضيف ذكرى جديدة</p>
- </div>
- <div class="panel">
-  <div class="counter">
-   <div class="counter-box"><strong id="days">0</strong><span>DAYS</span></div>
-   <div class="counter-box"><strong id="hours">00</strong><span>HOURS</span></div>
-   <div class="counter-box"><strong id="minutes">00</strong><span>MINUTES</span></div>
-   <div class="counter-box"><strong id="seconds">00</strong><span>SECONDS</span></div>
+<section class="section page">
+  <div class="section-title">
+    <div class="eyebrow">CHAPTER 04</div>
+    <h2>تفاصيل صغيرة… بمعنى كبير</h2>
+    <p>حاجات أتمنى تفضل موجودة في حكايتنا.</p>
   </div>
-  <div class="counter-note">19 APRIL 2026 · بداية حكاية جميلة ❤️</div>
- </div>
-</section>
-
-<section>
- <div class="section-head">
-  <small>CHAPTER SIX</small>
-  <h2>كلام من قلبي ليكي</h2>
-  <p>كلمات صغيرة... بس معناها كبير</p>
- </div>
- <div class="words">
-  <span class="word">بحبك ❤️</span>
-  <span class="word">بعشقك 🌷</span>
-  <span class="word">My Sunshine ☀️</span>
-  <span class="word">My Happiness</span>
-  <span class="word">يا أجمل صدفة</span>
-  <span class="word">Forever Special</span>
-  <span class="word">يا بطتي 🦋</span>
-  <span class="word">You Mean A Lot</span>
-  <span class="word">ربنا يخليكي ليا</span>
-  <span class="word">My Favorite Person</span>
-  <span class="word">كل الحب ليكي</span>
-  <span class="word">Always In My Heart</span>
- </div>
-</section>
-
-<section>
- <div class="section-head">
-  <small>CHAPTER SEVEN</small>
-  <h2>أغنيتنا 🎶</h2>
-  <p>وقت صغير نسمع فيه الأغنية اللي اخترتيها</p>
- </div>
- <div class="panel music">
-  <div class="music-icon">♫</div>
-  <h3>Our Special Song</h3>
-  <p>اضغطي تشغيل علشان تبدأ الأغنية.<br>التشغيل التلقائي ممكن المتصفح يمنعه.</p>
-  <div id="player"></div>
-  <div class="music-actions">
-   <button class="gold-btn" onclick="playSong()">▶ تشغيل الأغنية</button>
-   <a class="gold-btn" href="https://youtu.be/EgmXTmj62ic" target="_blank" rel="noopener">فتح على YouTube</a>
+  <div class="details-grid">
+    <div class="detail glass"><b>🌸 الاهتمام</b><p>إننا نسأل على بعض، ونسمع بعض، ونهتم بالتفاصيل الصغيرة.</p></div>
+    <div class="detail glass"><b>🫶 السند</b><p>إن كل واحد يشجع التاني ويكون مصدر دعم وثقة.</p></div>
+    <div class="detail glass"><b>✨ الأحلام</b><p>إننا نفضل نحلم ونسعى ونفرح بكل خطوة حلوة.</p></div>
   </div>
- </div>
 </section>
 
-<section>
- <div class="final-note">
-  <div style="font-size:35px">🌹 ✨ 🌹</div>
-  <h2>وآخر الكلام...</h2>
-  <p>
-   يا بطتي، أتمنى تفضلي دايمًا بخير وسعادة،
-   وأتمنى الأيام الجاية تكون مليانة نجاح وفرحة وذكريات حلوة.
-   <br>
-   شكرًا على كل لحظة جميلة، وعلى كل ابتسامة،
-   وعلى وجودك اللي ليه قيمة كبيرة.
-   <br><br>
-   ربنا يخليكي ليا، ويكتب لنا الخير،
-   ويفضل بينا الود والمحبة والاحترام. ❤️
-  </p>
-  <div class="signature">Made with love, for Batty ♡</div>
- </div>
+<section class="section page">
+  <div class="section-title">
+    <div class="eyebrow">CHAPTER 05</div>
+    <h2>من يوم ما بدأت الحكاية</h2>
+    <p>عداد بيحسب الوقت من تاريخنا ❤️</p>
+  </div>
+  <div class="counter-wrap glass">
+    <div class="counter-grid">
+      <div class="counter-box"><strong id="days">0</strong><span>يوم</span></div>
+      <div class="counter-box"><strong id="hours">00</strong><span>ساعة</span></div>
+      <div class="counter-box"><strong id="minutes">00</strong><span>دقيقة</span></div>
+      <div class="counter-box"><strong id="seconds">00</strong><span>ثانية</span></div>
+    </div>
+    <p class="counter-note">19 أبريل 2026 · وكل يوم حكاية جديدة</p>
+  </div>
+</section>
+
+<section class="section page">
+  <div class="section-title">
+    <div class="eyebrow">CHAPTER 06</div>
+    <h2>كلمات ليكي</h2>
+  </div>
+  <div class="content-card glass">
+    <div class="english">You deserve all the beautiful things in life.</div>
+    <div class="divider"></div>
+    <p class="quote">خليكي دايمًا فخورة بنفسك، وبكل خطوة بتاخديها.</p>
+    <p class="quote">ضحكتك حلوة… ومتخليش حاجة تطفيها ❤️</p>
+    <p class="quote">أتمنى أيامك الجاية تكون أجمل من كل اللي فات.</p>
+  </div>
+</section>
+
+<section class="section page" id="song">
+  <div class="section-title">
+    <div class="eyebrow">CHAPTER 07</div>
+    <h2>أغنيتنا 🎵</h2>
+    <p>مكان مخصوص للأغنية اللي اخترناها.</p>
+  </div>
+  <div class="song-box glass">
+    <div style="font-size:48px">🎧 🌹</div>
+    <h3 style="color:var(--pink)">A SONG FOR YOU</h3>
+    <p>اضغطي تشغيل علشان تسمعي الأغنية. المتصفح ممكن يمنع التشغيل التلقائي، لذلك خليت التشغيل بزر واضح.</p>
+    <button class="primary" id="playSong" onclick="playSong()">▶ تشغيل الأغنية</button>
+    <div id="musicPlayer"></div>
+    <p style="margin-top:18px"><a href="https://www.youtube.com/watch?v=EgmXTmj62ic" target="_blank" rel="noopener" style="color:var(--gold)">فتح الأغنية على YouTube ↗</a></p>
+  </div>
 </section>
 
 <footer>
- <div>✧ A LITTLE WORLD FULL OF LOVE ✧</div>
- <strong>بطتي ❤️</strong>
- <div>Created especially for you</div>
+  <div class="eyebrow">THE END… OR JUST THE BEGINNING</div>
+  <div class="big">ربنا يخليكي ليا ❤️</div>
+  <p>اتعمل العالم ده بكل حب علشان بطتي 🌹</p>
+  <div class="english">Forever a special story.</div>
+  <div style="margin-top:25px;color:var(--gold)">BATTY · 19 APRIL</div>
 </footer>
-
+</main>
 </div>
 
 <script>
-const SECRET = "Batty123";
+const PASSWORD = "Batty123";
 
 function unlock(){
- const value=document.getElementById("password").value;
- if(value===SECRET){
-  document.getElementById("gate").style.display="none";
-  document.getElementById("site").style.display="block";
-  document.body.style.overflowX="hidden";
-  startPetals();
- }else{
-  document.getElementById("error").textContent="كلمة السر مش صحيحة، جربي تاني ❤️";
- }
+  const value = document.getElementById("password").value;
+  const error = document.getElementById("error");
+
+  if(value === PASSWORD){
+    document.getElementById("lockScreen").style.display = "none";
+    document.getElementById("mainSite").style.display = "block";
+    document.body.style.overflowX = "hidden";
+    startPetals();
+    updateCounter();
+    setInterval(updateCounter,1000);
+  }else{
+    error.textContent = "كلمة السر مش صحيحة… جربي تاني ❤️";
+  }
 }
-document.getElementById("password").addEventListener("keydown",e=>{
- if(e.key==="Enter")unlock();
+
+document.getElementById("password").addEventListener("keydown",function(e){
+  if(e.key === "Enter") unlock();
 });
 
-function goTo(id){
- document.getElementById(id).scrollIntoView({behavior:"smooth"});
-}
-
 function openGift(){
- document.getElementById("giftMessage").classList.toggle("show");
+  const message = document.getElementById("giftMessage");
+  const button = document.getElementById("giftButton");
+  message.classList.toggle("hidden");
+  button.classList.toggle("open");
+  button.textContent = message.classList.contains("hidden") ? "🎁" : "💝";
 }
 
-function flip(card){
- card.classList.toggle("open");
-}
+const secrets = [
+  "بحب وجودك في حياتي، وبحب إن في بينا حكايات وذكريات حلوة. ❤️",
+  "أمنيتي إنك تفضلي مبسوطة وناجحة، وتوصلي لكل حاجة نفسك فيها. ✨",
+  "إنتِ تستاهلي كلام حلو كتير، وتستاهلي حد يسمعك ويقدّر وجودك. 💌",
+  "خليكي واثقة في نفسك، ومتقلليش أبدًا من قدراتك. 🦋",
+  "أتمنى ضحكتك تفضل منورة أيامك، حتى في الأيام الصعبة. 🌷",
+  "يا رب نحقق أحلامنا ونفتكر دايمًا إن كل خطوة صغيرة بتفرق. ⭐",
+  "أجمل الحاجات ساعات بتكون في التفاصيل الصغيرة اللي محدش بياخد باله منها. 🎀",
+  "ربنا يكتب لنا الخير، ويفضل بينا الاحترام والاهتمام والود. ❤️"
+];
 
-function startPetals(){
- if(window.petalsStarted)return;
- window.petalsStarted=true;
- const area=document.getElementById("petals");
- const flowers=["🌸","🌷","🌺","✿","♡"];
- setInterval(()=>{
-  const el=document.createElement("span");
-  el.className="petal";
-  el.textContent=flowers[Math.floor(Math.random()*flowers.length)];
-  el.style.left=Math.random()*100+"vw";
-  el.style.fontSize=(14+Math.random()*17)+"px";
-  el.style.animationDuration=(7+Math.random()*7)+"s";
-  el.style.setProperty("--drift",(Math.random()*180-90)+"px");
-  area.appendChild(el);
-  setTimeout(()=>el.remove(),15000);
- },650);
+function showSecret(index){
+  const box = document.getElementById("secretText");
+  box.textContent = secrets[index];
+  box.classList.remove("hidden");
+  box.scrollIntoView({behavior:"smooth",block:"center"});
 }
 
 function updateCounter(){
- const start=new Date(2026,3,19,0,0,0);
- const now=new Date();
- let diff=Math.max(0,now-start);
- const days=Math.floor(diff/86400000);
- const hours=Math.floor(diff%86400000/3600000);
- const minutes=Math.floor(diff%3600000/60000);
- const seconds=Math.floor(diff%60000/1000);
- document.getElementById("days").textContent=days;
- document.getElementById("hours").textContent=String(hours).padStart(2,"0");
- document.getElementById("minutes").textContent=String(minutes).padStart(2,"0");
- document.getElementById("seconds").textContent=String(seconds).padStart(2,"0");
+  // تاريخ بداية العداد: 19 أبريل 2026
+  const start = new Date(2026,3,19,0,0,0);
+  const now = new Date();
+  let diff = Math.max(0,now-start);
+
+  const days = Math.floor(diff/86400000);
+  diff %= 86400000;
+  const hours = Math.floor(diff/3600000);
+  diff %= 3600000;
+  const minutes = Math.floor(diff/60000);
+  const seconds = Math.floor((diff%60000)/1000);
+
+  document.getElementById("days").textContent = days;
+  document.getElementById("hours").textContent = String(hours).padStart(2,"0");
+  document.getElementById("minutes").textContent = String(minutes).padStart(2,"0");
+  document.getElementById("seconds").textContent = String(seconds).padStart(2,"0");
 }
-updateCounter();
-setInterval(updateCounter,1000);
 
 function playSong(){
- const player=document.getElementById("player");
- player.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/EgmXTmj62ic?autoplay=1&rel=0" title="Our special song" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+  const player = document.getElementById("musicPlayer");
+  if(player.innerHTML.trim() !== ""){
+    player.innerHTML = "";
+    document.getElementById("playSong").textContent = "▶ تشغيل الأغنية";
+    return;
+  }
+
+  player.innerHTML = `
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/EgmXTmj62ic?autoplay=1&rel=0"
+      title="أغنية بطتي"
+      allow="autoplay; encrypted-media; picture-in-picture"
+      allowfullscreen>
+    </iframe>`;
+  document.getElementById("playSong").textContent = "إيقاف وإخفاء الأغنية";
+}
+
+function startPetals(){
+  const layer = document.getElementById("petals");
+  const symbols = ["🌸","🌹","💗","🌷","✿"];
+
+  setInterval(()=>{
+    const petal = document.createElement("span");
+    petal.className = "petal";
+    petal.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    petal.style.left = Math.random()*100+"%";
+    petal.style.fontSize = (13+Math.random()*23)+"px";
+    petal.style.animationDuration = (7+Math.random()*8)+"s";
+    petal.style.setProperty("--drift",(Math.random()*180-90)+"px");
+    layer.appendChild(petal);
+    setTimeout(()=>petal.remove(),16000);
+  },650);
 }
 </script>
 </body>
