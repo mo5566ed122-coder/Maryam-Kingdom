@@ -1,67 +1,507 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#160b12">
-<title>MARYAM'S KINGDOM — The World of Batty</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#170b13">
+<title>MARYAM'S KINGDOM | The World of Batty</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
-:root{--night:#10080e;--wine:#260e1b;--wine2:#451b30;--gold:#d6b36d;--gold2:#f4dfad;--ivory:#f5ead8;--muted:#c9b9a6;--line:#d6b36d55;--shadow:0 25px 80px #0009}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--night);color:var(--ivory);font-family:Cairo, sans-serif;overflow-x:hidden}button,input{font:inherit}button{cursor:pointer}a{color:inherit}.hidden{display:none!important}.serif{font-family:'Cormorant Garamond',serif;direction:ltr}.gold{color:var(--gold2)}
-#stars{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(1px 1px at 12% 20%,#f5dfad99 99%,transparent),radial-gradient(2px 2px at 78% 32%,#f5dfad77 99%,transparent),radial-gradient(1px 1px at 42% 76%,#f5dfad88 99%,transparent),radial-gradient(1px 1px at 91% 85%,#f5dfad88 99%,transparent);background-size:220px 220px,310px 310px,270px 270px,190px 190px;opacity:.65;animation:twinkle 8s ease-in-out infinite alternate}
-@keyframes twinkle{to{opacity:.25;transform:translateY(-8px)}}
-.ambient{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 5%,#71364a55,transparent 55%),radial-gradient(ellipse at 0% 100%,#51233c44,transparent 50%)}
-header{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(18px,5vw,70px);border-bottom:1px solid var(--line);background:#10080e88;backdrop-filter:blur(14px)}
-.brand{direction:ltr;text-align:left}.brand b{font:600 25px 'Cormorant Garamond',serif;letter-spacing:3px;color:var(--gold2)}.brand small{display:block;font:10px 'Cormorant Garamond',serif;letter-spacing:4px;color:var(--muted)}.seal{color:var(--gold);font-size:25px}
-main,footer{position:relative;z-index:1}.screen{min-height:calc(100vh - 72px);display:grid;place-items:center;padding:56px 18px}.panel{width:min(100%,850px);padding:clamp(26px,5vw,55px);border:1px solid #d6b36d66;background:linear-gradient(145deg,#3a1829df,#160b13ed 65%);box-shadow:var(--shadow),inset 0 0 70px #d6b36d0b;position:relative;overflow:hidden}.panel:before,.panel:after{content:'✦';position:absolute;color:#d6b36d66;font-size:23px}.panel:before{top:15px;right:18px}.panel:after{bottom:15px;left:18px}
-.kicker{font:600 13px 'Cormorant Garamond',serif;letter-spacing:5px;color:var(--gold);direction:ltr;text-align:center}.rule{width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:22px auto}.hero{text-align:center}.hero h1{font:500 clamp(52px,10vw,105px)/.9 'Cormorant Garamond',serif;letter-spacing:2px;color:var(--gold2);text-shadow:0 8px 45px #d6b36d44;margin:0;direction:ltr}.hero h2{font-size:clamp(20px,4vw,31px);margin:24px 0 8px}.hero p{color:var(--muted);line-height:2.1;max-width:600px;margin:12px auto}.btn{border:1px solid var(--gold);padding:12px 25px;color:#1b0d14;background:linear-gradient(120deg,#a97d3e,#f3d99b,#b58a49);font-weight:800;box-shadow:0 10px 35px #d6b36d22;transition:.25s}.btn:hover{transform:translateY(-3px);filter:brightness(1.08)}.btn.ghost{background:#160b13;color:var(--gold2);box-shadow:none}.btnrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
-input{width:min(100%,310px);padding:13px 16px;border:1px solid var(--line);background:#10080e;color:var(--ivory);text-align:center;outline:none;margin-top:14px}input:focus{border-color:var(--gold)}.hint{font-size:12px;color:#d9b56d;margin-top:12px;min-height:22px}
-/* map */
-.map-wrap{width:min(1100px,100%);text-align:center}.map-title{font:500 clamp(38px,7vw,62px) 'Cormorant Garamond',serif;color:var(--gold2);direction:ltr;margin:0}.map-sub{color:var(--muted);margin:5px 0 28px}.map-stage{position:relative;min-height:530px;border:1px solid #d6b36d66;background:radial-gradient(ellipse at 50% 45%,#67334a 0,#2a1424 45%,#10080e 82%);box-shadow:var(--shadow);overflow:hidden;perspective:1000px}.map-stage:before{content:'';position:absolute;inset:8% 10%;border:1px solid #d6b36d44;border-radius:50%;transform:rotateX(64deg) scale(1.15);box-shadow:0 0 50px #d6b36d22,inset 0 0 50px #d6b36d11}.map-land{position:absolute;inset:12% 9%;transform:rotateX(48deg) rotateZ(-5deg);transform-style:preserve-3d;border-radius:48% 42% 45% 38%;background:linear-gradient(145deg,#6c4b42,#3e2634 40%,#1b1420 85%);box-shadow:0 35px 0 #120a11,0 45px 45px #000b,inset 0 0 55px #e6c17b22;border:2px solid #d6b36d88}.map-land:before{content:'';position:absolute;inset:8%;border:1px dashed #e2c78b66;border-radius:45%;}.river{position:absolute;left:15%;top:45%;width:70%;height:18%;border-radius:50%;border-top:10px solid #8eb0a366;transform:rotate(-15deg);filter:blur(1px)}.path{position:absolute;left:22%;top:35%;width:57%;height:34%;border:3px dotted #e5c98c99;border-left:0;border-bottom:0;border-radius:50%;transform:rotate(8deg)}
-.landmark{position:absolute;z-index:2;transform:translate(-50%,-50%);border:0;background:transparent;color:var(--gold2);text-align:center;filter:drop-shadow(0 12px 9px #0009);transition:.3s}.landmark:hover{transform:translate(-50%,-58%) scale(1.08)}.landmark .emoji{display:block;font-size:clamp(38px,7vw,66px);text-shadow:0 0 25px #e9c77a77}.landmark strong{display:block;font-size:13px;text-shadow:0 2px 8px #000}.landmark small{display:block;color:#f4dfad;font:12px 'Cormorant Garamond',serif;direction:ltr;letter-spacing:1px}.palace{left:50%;top:30%}.garden{left:26%;top:68%}.memory{left:75%;top:68%}.map-caption{position:absolute;bottom:15px;left:0;right:0;color:#cbb99e;font-size:12px}
-/* scene pages */
-.scene{width:min(1050px,100%);margin:auto}.scene-head{text-align:center;margin-bottom:28px}.scene-head h2{font:500 clamp(40px,7vw,64px) 'Cormorant Garamond',serif;color:var(--gold2);margin:0;direction:ltr}.scene-head p{color:var(--muted);margin:6px 0}.cinema{min-height:380px;position:relative;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,#20101caa,#10080e),radial-gradient(ellipse at 50% 15%,#d6b36d55,transparent 48%);box-shadow:var(--shadow);display:grid;place-items:center;padding:30px}.palace-art{width:min(650px,100%);height:300px;position:relative;display:flex;align-items:end;justify-content:center;filter:drop-shadow(0 18px 25px #0009)}.palace-building{width:58%;height:70%;position:relative;background:linear-gradient(90deg,#563849,#a77c57 20%,#5a3a42 50%,#b28a5a 80%,#3a2430);border:2px solid #e2c27f;box-shadow:inset 0 0 30px #10080e,0 0 35px #d6b36d33}.palace-building:before{content:'';position:absolute;left:50%;top:-30%;transform:translateX(-50%);width:28%;height:32%;background:linear-gradient(90deg,#70465a,#d1a76b,#70465a);clip-path:polygon(50% 0,100% 100%,0 100%);border-bottom:3px solid var(--gold)}.palace-building:after{content:'';position:absolute;bottom:0;left:38%;width:24%;height:48%;border:3px solid #d6b36d;background:linear-gradient(#160b14,#080509);border-radius:50% 50% 0 0}.tower{position:absolute;bottom:0;width:18%;height:90%;background:linear-gradient(90deg,#3e2634,#c09a67,#513345);border:2px solid #d6b36d}.tower:before{content:'';position:absolute;top:-17%;left:-10%;width:120%;height:20%;background:#b48c58;clip-path:polygon(50% 0,100% 100%,0 100%)}.tower.left{left:8%}.tower.right{right:8%}.glow{position:absolute;inset:auto 10% 0;height:45px;background:#d6b36d44;filter:blur(25px)}
-.story-card{max-width:760px;margin:25px auto 0;padding:26px;border:1px solid var(--line);background:#1c0e18dd;text-align:center;line-height:2.1;color:var(--ivory)}.story-card h3{font:600 28px 'Cormorant Garamond',serif;color:var(--gold2);direction:ltr;margin:0 0 10px}.guide{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px auto 0;color:var(--muted);font-size:13px}.cat{font-size:48px;filter:drop-shadow(0 5px 12px #d6b36d55);animation:float 3s ease-in-out infinite}@keyframes float{50%{transform:translateY(-9px)}}
-.garden-art{min-height:340px;position:relative;overflow:hidden;background:linear-gradient(#211425,#392037 60%,#152017);border:1px solid var(--line);display:flex;align-items:end;justify-content:space-evenly;padding:35px 12px}.moon{position:absolute;top:28px;right:13%;width:70px;height:70px;border-radius:50%;background:#f3dfb4;box-shadow:0 0 55px #f3dfb488}.tree{position:absolute;bottom:80px;width:90px;height:180px;border-radius:50% 50% 10% 10%;background:radial-gradient(ellipse,#446448,#192b25 70%);opacity:.85}.tree.t1{left:8%}.tree.t2{right:8%;transform:scale(.8)}.flower{position:relative;z-index:2;width:90px;height:150px;display:grid;place-items:end center;animation:sway 4s ease-in-out infinite}.flower:nth-child(odd){animation-delay:-2s}.stem{height:85px;width:4px;background:#6f9a65;position:absolute;bottom:0}.bloom{position:absolute;bottom:76px;font-size:53px;filter:drop-shadow(0 0 14px #ed9aaf77);animation:bloom 3s ease-in-out infinite alternate}@keyframes sway{50%{transform:rotate(5deg)}}@keyframes bloom{to{transform:scale(1.14);filter:drop-shadow(0 0 23px #f5c0cc)}}.firefly{position:absolute;color:#ffe4a0;animation:fly 6s linear infinite;opacity:.8}@keyframes fly{0%{transform:translate(0,40px);opacity:0}30%{opacity:1}100%{transform:translate(50px,-180px);opacity:0}}
-.memory-art{min-height:330px;display:grid;place-items:center;background:radial-gradient(ellipse,#65432f,#24121e 70%);border:1px solid var(--line);padding:28px}.golden-page{width:min(570px,100%);padding:35px 24px;background:linear-gradient(135deg,#e7d2a4,#b98e55);color:#34202a;text-align:center;box-shadow:0 20px 50px #0009,inset 0 0 30px #fff5;border:8px double #805c36;transform:rotate(-1deg)}.golden-page .date{font:600 14px 'Cormorant Garamond',serif;letter-spacing:4px;direction:ltr}.golden-page h3{font:600 35px 'Cormorant Garamond',serif;margin:8px 0}.counter{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}.counter div{min-width:75px;padding:12px 8px;background:#3b2330;color:#f6e6c6;border:1px solid #d6b36d}.counter b{display:block;font:600 25px 'Cormorant Garamond',serif;direction:ltr}.counter small{font-size:10px;color:#d9c5a2}
-/* soundtrack */
-.music-box{max-width:760px;margin:25px auto;padding:28px;border:1px solid var(--line);background:linear-gradient(135deg,#3a1a2a,#170b14);box-shadow:var(--shadow);display:grid;grid-template-columns:100px 1fr;gap:22px;align-items:center}.vinyl{width:100px;height:100px;border-radius:50%;background:repeating-radial-gradient(circle,#171117 0 4px,#30232d 5px 7px);border:5px solid #c8a365;display:grid;place-items:center;box-shadow:0 0 28px #d6b36d33}.vinyl span{width:25px;height:25px;border-radius:50%;background:var(--gold2);color:#26121d;display:grid;place-items:center}.music-box h3{font:600 28px 'Cormorant Garamond',serif;color:var(--gold2);margin:0;direction:ltr}.music-box p{color:var(--muted);font-size:13px;margin:5px 0 14px}.music-controls{display:flex;gap:10px;flex-wrap:wrap}.music-note{font-size:11px;color:#bda98f;margin-top:14px;line-height:1.8}.video-frame{width:100%;aspect-ratio:16/9;margin-top:18px;border:1px solid var(--line);background:#09060a}.video-frame iframe{width:100%;height:100%;border:0}
-.letter{max-width:820px;margin:28px auto;padding:clamp(25px,5vw,48px);background:linear-gradient(135deg,#f0dfbd,#c7a16a);color:#2d1b24;border:9px double #775333;box-shadow:0 25px 75px #000a;line-height:2.15}.letter h2{text-align:center;font:600 42px 'Cormorant Garamond',serif;margin:0}.letter h3{text-align:center;font:600 18px 'Cormorant Garamond',serif;letter-spacing:2px;direction:ltr;margin:0 0 25px}.letter p{margin:0 0 17px}.letter .sign{text-align:center;font:600 23px 'Cormorant Garamond',serif;direction:ltr;margin-top:25px}
-footer{text-align:center;padding:30px 12px 45px;color:#9e8a79;font:13px 'Cormorant Garamond',serif;letter-spacing:2px;direction:ltr}.backrow{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:25px auto}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:10;background:#2b1421;border:1px solid var(--gold);padding:10px 18px;color:var(--gold2);box-shadow:var(--shadow);font-size:13px}
-@media(max-width:650px){header{padding:14px 17px}.brand b{font-size:20px}.map-stage{min-height:420px}.map-land{inset:17% 4%}.landmark .emoji{font-size:43px}.landmark strong{font-size:11px}.landmark small{font-size:10px}.palace-art{height:240px}.music-box{grid-template-columns:1fr;text-align:center;justify-items:center}.music-controls{justify-content:center}.golden-page{padding:25px 14px}.letter{line-height:2;font-size:14px}}
-</style></head>
-<body><div id="stars"></div><div class="ambient"></div>
-<header><div class="brand"><b>MARYAM'S KINGDOM</b><small>THE WORLD OF BATTY</small></div><div class="seal">♛</div></header>
+:root{
+  --bg:#170b13;
+  --wine:#351324;
+  --wine2:#57213a;
+  --gold:#d9b56d;
+  --gold2:#f4dfaa;
+  --cream:#fff4df;
+  --muted:#c9b5b7;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--cream);
+  font-family:'Cairo',sans-serif;overflow-x:hidden;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+#stars{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+  radial-gradient(1px 1px at 10% 20%,#f4dfaa 99%,transparent),
+  radial-gradient(2px 2px at 80% 30%,#fff4df 99%,transparent),
+  radial-gradient(1px 1px at 50% 70%,#d9b56d 99%,transparent),
+  radial-gradient(1px 1px at 25% 85%,#fff4df 99%,transparent);
+  background-size:240px 240px,330px 330px,190px 190px,270px 270px;
+  opacity:.5;
+}
+.gold{color:var(--gold)}
+.english{font-family:'Cormorant Garamond',serif;letter-spacing:3px}
+.eyebrow{color:var(--gold);letter-spacing:4px;font:600 13px 'Cormorant Garamond',serif}
+h1,h2,h3,p{margin-top:0}
+button{border:0}
+.primary-btn{
+  border:1px solid var(--gold);border-radius:50px;padding:14px 28px;
+  color:#24101a;background:linear-gradient(135deg,var(--gold2),var(--gold));
+  font-weight:800;box-shadow:0 8px 35px #d9b56d30;transition:.3s;
+}
+.primary-btn:hover{transform:translateY(-3px);box-shadow:0 12px 40px #d9b56d55}
+.ghost-btn{
+  border:1px solid #d9b56d88;border-radius:50px;padding:12px 22px;
+  background:#ffffff08;color:var(--gold2);transition:.3s;
+}
+.ghost-btn:hover{background:#d9b56d18;transform:translateY(-2px)}
+#gate{
+  min-height:100svh;display:grid;place-items:center;padding:24px;
+  position:relative;z-index:2;
+  background:radial-gradient(ellipse at 50% 40%,#63294388,transparent 60%);
+}
+.gate-card{
+  width:min(620px,100%);text-align:center;padding:45px 25px;
+  border:1px solid #d9b56d66;border-radius:28px;
+  background:linear-gradient(145deg,#3a1729eF,#1b0c15f5);
+  box-shadow:0 25px 90px #0009,inset 0 0 45px #d9b56d0b;
+  position:relative;overflow:hidden;
+}
+.gate-card:before,.panel:before{
+  content:"";position:absolute;inset:10px;border:1px solid #d9b56d30;
+  border-radius:20px;pointer-events:none;
+}
+.crown{font-size:48px;color:var(--gold);margin-bottom:8px}
+.brand{font:600 clamp(28px,7vw,49px) 'Cormorant Garamond',serif;letter-spacing:4px;color:var(--gold2)}
+.gate-card h1{font:600 clamp(35px,8vw,65px) 'Cormorant Garamond',serif;line-height:1.05;margin:12px 0}
+.gate-card p{color:var(--muted);line-height:2}
+.gate-input{
+  display:block;width:min(320px,100%);margin:22px auto 14px;
+  padding:14px 18px;border:1px solid #d9b56d77;border-radius:14px;
+  background:#160a12;color:white;text-align:center;direction:ltr;
+}
+.error{color:#ff9aab;min-height:24px;font-size:13px}
+#world{display:none;position:relative;z-index:1}
+.topbar{
+  position:sticky;top:0;z-index:20;display:flex;align-items:center;
+  justify-content:space-between;gap:12px;padding:13px 5%;
+  background:#190b14eF;border-bottom:1px solid #d9b56d35;backdrop-filter:blur(14px);
+}
+.logo{font:600 21px 'Cormorant Garamond',serif;color:var(--gold2);letter-spacing:2px}
+.logo small{display:block;font:10px 'Cairo',sans-serif;color:var(--muted);letter-spacing:2px}
+.menu{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.menu button{
+  background:transparent;color:var(--muted);padding:8px 12px;border-radius:30px;
+  font-size:12px;transition:.25s;
+}
+.menu button.active,.menu button:hover{background:#d9b56d18;color:var(--gold2)}
+.section{width:min(1120px,92%);margin:auto;padding:70px 0;position:relative}
+.hero{
+  min-height:650px;display:grid;place-items:center;text-align:center;
+  background:radial-gradient(ellipse at center,#6c2b4780,transparent 62%);
+}
+.hero h1{font:600 clamp(48px,10vw,100px)/.95 'Cormorant Garamond',serif;color:var(--gold2);margin:18px 0}
+.hero .arabic{font-size:clamp(20px,4vw,30px);line-height:2}
+.hero p{max-width:650px;margin:20px auto;color:var(--muted);line-height:2.2}
+.ornament{font-size:28px;color:var(--gold);letter-spacing:12px}
+.panel{
+  position:relative;overflow:hidden;border:1px solid #d9b56d55;
+  border-radius:26px;padding:clamp(25px,5vw,55px);
+  background:linear-gradient(145deg,#3a192aee,#1c0d16f2);
+  box-shadow:0 25px 70px #0005;
+}
+.panel h2{font:600 clamp(36px,7vw,65px) 'Cormorant Garamond',serif;color:var(--gold2);margin:10px 0}
+.panel p{line-height:2.2;color:#e8d9d1}
+.scene{
+  min-height:260px;display:grid;place-items:center;text-align:center;
+  margin:25px 0;padding:25px;border-radius:22px;
+  background:radial-gradient(ellipse at 50% 80%,#a66a3940,transparent 65%),linear-gradient(160deg,#54243c,#24101c);
+  border:1px solid #d9b56d44;position:relative;overflow:hidden;
+}
+.palace{font-size:clamp(75px,15vw,130px);filter:drop-shadow(0 10px 25px #d9b56d44);animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.scene-caption{font:20px 'Amiri',serif;color:var(--gold2);margin-top:8px}
+.cards{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:25px
+}
+.place-card{
+  border:1px solid #d9b56d55;border-radius:20px;padding:24px;
+  background:linear-gradient(145deg,#54243b99,#24101c);
+  text-align:center;transition:.3s;min-height:180px;
+}
+.place-card:hover{transform:translateY(-6px);border-color:var(--gold)}
+.place-card .symbol{font-size:38px}
+.place-card h3{color:var(--gold2);margin:12px 0 5px}
+.place-card p{font-size:13px;color:var(--muted);line-height:1.9}
+.cat-guide{
+  margin:25px auto 0;display:flex;gap:14px;align-items:center;
+  max-width:650px;padding:17px 20px;border:1px solid #d9b56d55;
+  border-radius:18px;background:#d9b56d0c;
+}
+.cat-face{font-size:42px;flex-shrink:0}
+.cat-guide p{margin:0;color:var(--gold2);line-height:2}
+.flowers{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:28px 0}
+.flower{
+  min-height:160px;border:1px solid #d9b56d44;border-radius:20px;
+  background:linear-gradient(160deg,#59233d,#25101c);
+  color:var(--cream);padding:20px 14px;transition:.35s;
+}
+.flower:hover{transform:translateY(-7px) rotate(-1deg);border-color:var(--gold)}
+.flower .bloom{font-size:45px;display:block;animation:bloom 3s ease-in-out infinite}
+@keyframes bloom{50%{transform:scale(1.13) rotate(5deg)}}
+.flower p{font-size:13px;line-height:1.9;margin:10px 0 0;color:#f0dfd4}
+.memory-date{
+  font:600 clamp(35px,8vw,70px) 'Cormorant Garamond',serif;
+  color:var(--gold2);text-align:center;direction:ltr;margin:20px 0;
+  text-shadow:0 0 35px #d9b56d55;
+}
+.counter{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px auto;max-width:650px}
+.counter div{padding:20px 8px;text-align:center;border:1px solid #d9b56d66;border-radius:17px;background:#d9b56d0c}
+.counter strong{display:block;font:600 clamp(25px,5vw,40px) 'Cormorant Garamond',serif;color:var(--gold2);direction:ltr}
+.counter span{font-size:12px;color:var(--muted)}
+.audio-panel{
+  border:1px solid #d9b56d66;border-radius:23px;padding:28px;
+  background:linear-gradient(145deg,#492039,#1c0d16);text-align:center;margin:25px 0;
+}
+.disc{
+  width:125px;height:125px;border-radius:50%;margin:0 auto 18px;
+  display:grid;place-items:center;font-size:45px;color:var(--gold2);
+  background:repeating-radial-gradient(circle,#25101c 0 5px,#482039 6px 9px);
+  border:5px solid #d9b56d;box-shadow:0 0 35px #d9b56d44;
+}
+.disc.playing{animation:spin 5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.video-wrap{width:100%;max-width:700px;margin:22px auto 0;aspect-ratio:16/9;background:#090509;border-radius:15px;overflow:hidden}
+.video-wrap iframe{width:100%;height:100%;border:0}
+.letter{max-width:820px;margin:25px auto;padding:clamp(25px,5vw,55px)}
+.letter p{font:20px/2.35 'Amiri',serif;color:#f3e5d9}
+.letter .signature{color:var(--gold2);text-align:center;font:24px 'Cormorant Garamond',serif;direction:ltr;margin-top:35px}
+footer{text-align:center;padding:35px 15px;color:#bca5a7;font-size:12px;border-top:1px solid #d9b56d30}
+.hidden{display:none!important}
+.float-heart{
+  position:fixed;bottom:-40px;z-index:40;pointer-events:none;
+  animation:rise 6s linear forwards;color:#e8b7c7;
+}
+@keyframes rise{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+#toast{
+  position:fixed;bottom:22px;left:50%;transform:translateX(-50%);
+  z-index:50;background:#351324;border:1px solid #d9b56d77;
+  border-radius:30px;padding:12px 20px;color:var(--gold2);
+  opacity:0;transition:.3s;pointer-events:none;
+}
+#toast.show{opacity:1}
+@media(max-width:650px){
+  .topbar{align-items:flex-start;flex-direction:column}
+  .menu{justify-content:flex-start}
+  .menu button{padding:7px 9px}
+  .section{padding:48px 0}
+  .hero{min-height:570px}
+  .counter{gap:7px}
+  .counter div{padding:15px 5px}
+  .cat-guide{align-items:flex-start}
+}
+</style>
+</head>
+
+<body>
+<div id="stars"></div>
+
+<section id="gate">
+  <div class="gate-card">
+    <div class="crown">♛</div>
+    <div class="eyebrow">A KINGDOM MADE WITH LOVE</div>
+    <div class="brand">MARYAM'S</div>
+    <h1>KINGDOM</h1>
+    <div class="ornament">✦ ✧ ✦</div>
+    <p>أهلاً بملكة العالم ده ❤️<br>
+    يا بطتي، دي مملكتك الصغيرة… عالم اتعمل بحب، وكل ركن فيه مستنيكي تكتشفي حكايته.</p>
+    <div class="eyebrow">THE ROYAL GATES ARE WAITING</div>
+    <input id="password" class="gate-input" type="password" placeholder="Enter the royal password" autocomplete="off">
+    <div id="error" class="error"></div>
+    <button class="primary-btn" onclick="unlock()">افتحي بوابة المملكة ✦</button>
+    <div class="cat-guide" style="text-align:right;margin-top:30px">
+      <div class="cat-face">🐈</div>
+      <p>مريم سمير: ياااه! الملكة وصلت أخيرًا؟ كنت مستنياكي! 😂👑</p>
+    </div>
+  </div>
+</section>
+
+<div id="world">
+<header class="topbar">
+  <div class="logo">MARYAM'S KINGDOM <small>THE WORLD OF BATTY</small></div>
+  <nav class="menu">
+    <button class="active" onclick="go('home',this)">الرئيسية</button>
+    <button onclick="go('palace',this)">القصر</button>
+    <button onclick="go('garden',this)">الحديقة</button>
+    <button onclick="go('memory',this)">الذكريات</button>
+    <button onclick="go('music',this)">الموسيقى</button>
+    <button onclick="go('letter',this)">الرسالة الأخيرة</button>
+  </nav>
+</header>
+
 <main>
-<section id="gate" class="screen"><div class="panel hero"><div class="kicker">A KINGDOM MADE WITH LOVE</div><div class="rule"></div><h1>MARYAM'S<br>KINGDOM</h1><h2>أهلاً بملكة العالم ده ❤️</h2><p>يا بطتي، دي مملكتك الصغيرة… عالم اتعمل بحب، وكل ركن فيه مستنيكي تكتشفي حكايته.</p><div class="rule"></div><div class="kicker">THE ROYAL GATES ARE WAITING</div><input id="password" type="password" placeholder="Enter the royal password" autocomplete="off"><div class="btnrow"><button class="btn" id="enter">افتحي بوابة المملكة ✦</button></div><div id="gateMsg" class="hint"></div><div class="guide"><span class="cat">🐈</span><span>مريم سمير: ياااه! الملكة وصلت أخيرًا؟ كنت مستنياكي! 😂👑</span></div></div></section>
-<section id="kingdom" class="screen hidden"><div class="map-wrap"><div class="kicker">WELCOME, YOUR MAJESTY</div><h2 class="map-title">THE KINGDOM MAP</h2><p class="map-sub">اختاري وجهتك… المملكة كلها مفتوحة ليكي</p><div class="map-stage"><div class="map-land"><div class="river"></div><div class="path"></div></div><button class="landmark palace" data-go="palace"><span class="emoji">🏰</span><strong>القصر الملكي</strong><small>THE ROYAL PALACE</small></button><button class="landmark garden" data-go="garden"><span class="emoji">🌹</span><strong>حديقة الحب</strong><small>THE GARDEN OF LOVE</small></button><button class="landmark memory" data-go="memory"><span class="emoji">📜</span><strong>غرفة الذكريات</strong><small>THE MEMORY ROOM</small></button><div class="map-caption">✦ MARYAM'S KINGDOM • EST. WITH LOVE ✦</div></div><div class="guide"><span class="cat">🐈‍⬛</span><span>مريم: اختاري المكان اللي يعجبك يا ملكة، وأنا هكون معاكي في الرحلة! ❤️</span></div><div class="backrow"><button class="btn ghost" data-go="music">🎵 غرفة الموسيقى</button></div></div></section>
-<section id="palace" class="screen hidden"><div class="scene"><div class="scene-head"><div class="kicker">THE ROYAL PALACE</div><h2>THE PALACE OF BAT​​TY</h2><p>أول أبواب المملكة… وأول حكاية فيها</p></div><div class="cinema"><div class="palace-art"><div class="tower left"></div><div class="tower right"></div><div class="palace-building"></div><div class="glow"></div></div></div><div class="story-card"><h3>A PLACE MADE FOR A QUEEN</h3>يا بطتي، يمكن المكان ده مجرد بداية لعالم صغير، لكن كل تفصيلة فيه وراها إحساس كبير. أنا عملت العالم ده علشان كل ما تدخليه تلاقي حاجة تفكرك قد إيه إنتِ غالية، وقد إيه وجودك فارق. يمكن الكلام مش هيقدر يوصف كل اللي جوايا، بس أتمنى كل ركن هنا يوصلك جزء من اللي نفسي أقولهولك.</div><div class="guide"><span class="cat">🐈</span><span>بصي يا ملكة، واضح إن صاحب المملكة دي مجهز كلام كتير أوي 😂❤️</span></div><div class="backrow"><button class="btn ghost" data-go="kingdom">العودة للخريطة</button><button class="btn" data-go="garden">الذهاب إلى الحديقة ←</button></div></div></section>
-<section id="garden" class="screen hidden"><div class="scene"><div class="scene-head"><div class="kicker">THE GARDEN OF LOVE</div><h2>WHERE FLOWERS TELL STORIES</h2><p>كل وردة هنا شايلة رسالة صغيرة ليكي</p></div><div class="garden-art"><div class="moon"></div><div class="tree t1"></div><div class="tree t2"></div><span class="firefly" style="left:22%;top:50%">✦</span><span class="firefly" style="left:66%;top:65%;animation-delay:2s">✧</span><div class="flower"><span class="bloom">🌹</span><i class="stem"></i></div><div class="flower"><span class="bloom">🌷</span><i class="stem"></i></div><div class="flower"><span class="bloom">🌸</span><i class="stem"></i></div><div class="flower"><span class="bloom">🌹</span><i class="stem"></i></div></div><div class="story-card"><h3>THE FLOWERS OF LOVE</h3><p>🌹 بحب ضحكتك، وبحب التفاصيل الصغيرة اللي يمكن إنتِ متاخديش بالك منها.</p><p>🌷 وجودك بيخلّي الأيام العادية ليها معنى مختلف.</p><p>🌸 مهما كتبت ومهما قلت، هيفضل جوايا كلام كتير نفسي أوصلهولك.</p></div><div class="guide"><span class="cat">🐈</span><span>أنا مش عارفة أختار وردة واحدة، كلهم بيقولوا كلام حلو 😂🌹</span></div><div class="backrow"><button class="btn ghost" data-go="kingdom">العودة للخريطة</button><button class="btn" data-go="memory">غرفة الذكريات ←</button></div></div></section>
-<section id="memory" class="screen hidden"><div class="scene"><div class="scene-head"><div class="kicker">THE MEMORY ROOM</div><h2>OUR TIMELESS STORY</h2><p>في تاريخ صغير… بدأت منه حكاية كبيرة</p></div><div class="memory-art"><div class="golden-page"><div class="date">IT ALL BEGAN ON</div><h3>19 APRIL 2026</h3><div class="rule" style="background:linear-gradient(90deg,transparent,#805c36,transparent)"></div><p>ومن اليوم ده، بقت في حكاية تستاهل نفتكرها ❤️</p><div class="counter"><div><b id="days">—</b><small>يوم</small></div><div><b id="hours">—</b><small>ساعة</small></div><div><b id="minutes">—</b><small>دقيقة</small></div><div><b id="seconds">—</b><small>ثانية</small></div></div></div></div><div class="guide"><span class="cat">🐈</span><span>الذكريات الحلوة تستاهل مكان لوحدها يا ملكة ❤️</span></div><div class="backrow"><button class="btn ghost" data-go="kingdom">العودة للخريطة</button><button class="btn" data-go="music">غرفة الموسيقى 🎵</button><button class="btn" data-go="letter">الرسالة الأخيرة ✦</button></div></div></section>
-<section id="music" class="screen hidden"><div class="scene"><div class="scene-head"><div class="kicker">THE ROYAL SOUNDTRACK</div><h2>OUR SONG</h2><p>لأن في أغانٍ بتفكرنا بحكاياتنا…</p></div><div class="music-box"><div class="vinyl"><span>♫</span></div><div><h3>THE SONG FOR BATTY</h3><p>الموسيقى الخاصة بمملكتك — اضغطي تشغيل لبدء الأغنية</p><div class="music-controls"><button class="btn" id="playSong">▶ تشغيل الأغنية</button><button class="btn ghost" id="stopSong">■ إيقاف</button></div><div class="music-note">سيتم فتح مشغل YouTube هنا بعد الضغط على تشغيل. قد لا يسمح الهاتف بالتشغيل التلقائي، لذلك يبدأ الصوت باختيارك.</div></div></div><div id="videoFrame" class="video-frame hidden"></div><div class="backrow"><button class="btn ghost" data-go="kingdom">العودة للخريطة</button><button class="btn" data-go="letter">الرسالة الأخيرة ✦</button></div></div></section>
-<section id="letter" class="screen hidden"><div class="scene"><div class="scene-head"><div class="kicker">THE FINAL CHAPTER</div><h2> A LETTER FROM MY HEART</h2><p>آخر محطة في المملكة… وأهم كلام فيها</p></div><article class="letter"><h2>إلى بطتي ❤️</h2><h3>A LETTER FROM MY HEART</h3>
-<p>يا بطتي، يا أجمل وأغلى حاجة في الحكاية دي كلها ❤️</p>
-<p>عارفة؟ أنا ساعات ببقى عايز أقولك كلام كتير أوي، وبفضل أفكر أبدأ منين وأقول إيه، وفي الآخر بحس إن كل الكلام قليل عليكي. بحبك، ولو فضلت أقولك بحبك من هنا لبكرة، مش هقدر أوصف حتى جزء صغير من اللي جوايا ناحيتك.</p>
-<p>إنتِ بالنسبالي مش مجرد شخص موجود في حياتي وخلاص، إنتِ بقيتي جزء من تفاصيل كتير في يومي. بقيت أحب أحكيلك، وأشاركك الحاجات الصغيرة قبل الكبيرة، وألاقي نفسي عايز أقولك على أي حاجة تحصل معايا، حتى لو كانت حاجة عادية جدًا.</p>
-<p>بحب ضحكتك، وطريقتك في الكلام، وهزارك، وتفاصيلك اللي يمكن إنتِ نفسك مش واخدة بالك منها. بحب اللحظات اللي بنضحك فيها من قلبنا، وبحب حتى الحكايات العادية اللي ملهاش معنى عند أي حد غيرنا.</p>
-<p>وعايزك تعرفي إن ليكي مكانة كبيرة أوي عندي، وإن مهما حصل أو اختلفنا، ده مش معناه إنك بقيتي أقل أهمية عندي. بالعكس، أنا دايمًا نفسي نفهم بعض أكتر، ونسمع بعض، ونعرف نعدّي أي زعل بينا من غير ما نخلي حاجة حلوة تضيع بسبب لحظة عصبية.</p>
-<p>ولو في يوم زعلتك أو ضايقتك بكلمة أو تصرف، فحقك عليا يا بطتي. أنا عارف إن مفيش حد كامل، وأنا كمان بغلط، بس عمري ما أحب أكون سبب في إنك تزعلي. نفسي دايمًا أتعلم إزاي أكون أحسن في تعاملي معاكي، وأعرف أعبّرلك عن اللي جوايا بالطريقة اللي تستاهليها.</p>
-<p>نفسي نفضل نحكي لبعض كل حاجة، ونضحك على أبسط المواقف، ونشجع بعض وقت التعب، ونفرح لنجاح بعض، ونكون سند لبعض في الأيام الحلوة والصعبة. نفسي أشوفك بتحققي كل حاجة نفسك فيها، وأفضل أشجعك وأفكرك إنك تقدري توصلي لكل اللي بتحلمي بيه.</p>
-<p>وعندي أمنية صغيرة وكبيرة في نفس الوقت: إننا نفضل محافظين على الحكاية الحلوة دي، ونحقق الأحلام اللي اتكلمنا عنها، ونصنع ذكريات كتير نرجعلها بعد سنين ونضحك ونقول: فاكرة الأيام دي؟ ❤️</p>
-<p>وعايزك تفتكري دايمًا إنك تستاهلي كل حاجة حلوة، وتستاهلي حد يسمعك ويقدّرك ويحترم مشاعرك، وإنك متحتاجيش تقللي من نفسك أو من أحلامك أبدًا.</p>
-<p>أنا مش عامل العالم ده علشان أوريكي موقع وخلاص، أنا عامل كل تفصيلة فيه علشان أحط جزء من الكلام اللي ساعات بعجز أقوله. كل مكان فيه رسالة، وكل مشهد وراه معنى، وكل كلمة مكتوبة فيه وراها إحساس حقيقي.</p>
-<p><b>شكرًا إنك بطتي، وشكرًا على كل ضحكة وكل لحظة حلوة وكل ذكرى بينا.</b></p>
-<p>ربنا يفرّح قلبك، ويحققلك كل اللي بتتمنيه، ويبعد عنك كل زعل، ويخلينا دايمًا سبب فرحة وراحة لبعض.</p>
-<p>بحبك يا بطتي، حب أكبر من أي رسالة، وأكبر من كل الكلام اللي ممكن يتكتب. ❤️</p>
-<p><b>ربنا يخلينا لبعض، وتفضل حكايتنا مليانة ضحك وذكريات وأيام أحلى من اللي فاتت.</b></p>
-<div class="sign">19 APRIL ❤️<br>FOREVER A BEAUTIFUL STORY</div></article><div class="guide"><span class="cat">🐈</span><span>أنا خلصت قراية الرسالة دي ومش هتدخلوني في الجو العاطفي ده تاني؟ 😂❤️</span></div><div class="backrow"><button class="btn ghost" data-go="kingdom">العودة للمملكة</button></div></div></section>
-</main><footer>MARYAM'S KINGDOM · A WORLD MADE WITH LOVE</footer>
+<section id="home" class="section hero">
+  <div>
+    <div class="eyebrow">WELCOME TO YOUR ROYAL WORLD</div>
+    <div class="ornament">✦ ♛ ✦</div>
+    <h1>MARYAM'S<br>KINGDOM</h1>
+    <div class="arabic">أهلاً بملكة المملكة ❤️</div>
+    <p>يا بطتي، عملتلك عالم صغير مليان تفاصيل وحكايات. خدي وقتك، لفي في المملكة براحتك، وكل مكان فيها ليه حكاية مخصوصة.</p>
+    <button class="primary-btn" onclick="go('palace')">ابدئي الرحلة ✦</button>
+    <div class="cat-guide">
+      <div class="cat-face">🐈</div>
+      <p>مريم سمير: اتفضلي يا ملكة، القصر مستنيكي! بس خلي بالك… أنا المرشدة الرسمية هنا 😂👑</p>
+    </div>
+  </div>
+</section>
+
+<section id="map" class="section">
+  <div class="panel" style="text-align:center">
+    <div class="eyebrow">EXPLORE YOUR KINGDOM</div>
+    <h2>خريطة المملكة</h2>
+    <p>ثلاث محطات، وكل محطة فيها حكاية مختلفة. اختاري المكان اللي تحبي تزوريه.</p>
+    <div class="cards">
+      <button class="place-card" onclick="go('palace')">
+        <div class="symbol">🏰</div><h3>THE ROYAL PALACE</h3>
+        <p>القصر الملكي · بداية الحكاية</p>
+      </button>
+      <button class="place-card" onclick="go('garden')">
+        <div class="symbol">🌹</div><h3>THE GARDEN OF LOVE</h3>
+        <p>حديقة الحب · رسائل بين الورود</p>
+      </button>
+      <button class="place-card" onclick="go('memory')">
+        <div class="symbol">📜</div><h3>THE MEMORY ROOM</h3>
+        <p>غرفة الذكريات · حكاية التاريخ</p>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="palace" class="section hidden">
+  <div class="panel">
+    <div class="eyebrow">01 · THE ROYAL PALACE</div>
+    <h2>القصر الملكي</h2>
+    <p>أول محطة في مملكتك… المكان اللي بيبدأ منه كل شيء.</p>
+    <div class="scene">
+      <div>
+        <div class="palace">🏰</div>
+        <div class="scene-caption">A palace made for a queen</div>
+        <div class="ornament">✧ ✦ ✧</div>
+      </div>
+    </div>
+    <p>يا بطتي، يمكن المكان ده مجرد بداية لعالم صغير، لكن كل تفصيلة فيه وراها إحساس كبير. أنا عملت العالم ده علشان كل ما تدخليه تلاقي حاجة تفكرك قد إيه إنتِ غالية، وقد إيه وجودك فارق. يمكن الكلام مش هيقدر يوصف كل اللي جوايا، بس أتمنى كل ركن هنا يوصلك جزء من اللي نفسي أقولهولك.</p>
+    <div class="cat-guide">
+      <div class="cat-face">🐈</div>
+      <p>مريم سمير: بصي يا ملكة، واضح إن صاحب المملكة دي مجهز كلام كتير أوي 😂❤️</p>
+    </div>
+    <div style="text-align:center;margin-top:25px"><button class="primary-btn" onclick="go('garden')">إلى حديقة الحب 🌹</button></div>
+  </div>
+</section>
+
+<section id="garden" class="section hidden">
+  <div class="panel">
+    <div class="eyebrow">02 · THE GARDEN OF LOVE</div>
+    <h2>حديقة الحب</h2>
+    <p>كل وردة هنا شايلة رسالة صغيرة ليكي. اختاري أي وردة واقري اللي جواها.</p>
+    <div class="scene">
+      <div>
+        <div style="font-size:75px;animation:float 4s infinite">🌹 🦋 🌷</div>
+        <div class="scene-caption">Where every flower has a story</div>
+      </div>
+    </div>
+    <div class="flowers">
+      <button class="flower" onclick="flowerMessage(0)"><span class="bloom">🌹</span><b>وردة الضحكة</b><p>اضغطي واكتشفي رسالتك</p></button>
+      <button class="flower" onclick="flowerMessage(1)"><span class="bloom">🌷</span><b>وردة التفاصيل</b><p>اضغطي واكتشفي رسالتك</p></button>
+      <button class="flower" onclick="flowerMessage(2)"><span class="bloom">🌺</span><b>وردة الحكاية</b><p>اضغطي واكتشفي رسالتك</p></button>
+    </div>
+    <div id="flowerText" class="scene-caption" style="text-align:center;min-height:50px"></div>
+    <div class="cat-guide">
+      <div class="cat-face">🐈</div>
+      <p>مريم سمير: أنا مش عارفة أختار وردة واحدة، كلهم بيقولوا كلام حلو 😂🌹</p>
+    </div>
+    <div style="text-align:center;margin-top:25px"><button class="primary-btn" onclick="go('memory')">إلى غرفة الذكريات 📜</button></div>
+  </div>
+</section>
+
+<section id="memory" class="section hidden">
+  <div class="panel">
+    <div class="eyebrow">03 · THE MEMORY ROOM</div>
+    <h2>غرفة الذكريات</h2>
+    <p style="text-align:center">في يوم من الأيام بدأت حكاية تستاهل تفضل في الذاكرة.</p>
+    <div class="scene">
+      <div>
+        <div style="font-size:75px">📜 ✨ 🕯️</div>
+        <div class="scene-caption">A date worth remembering</div>
+      </div>
+    </div>
+    <div class="eyebrow" style="text-align:center">OUR SPECIAL DATE</div>
+    <div class="memory-date">19 APRIL 2026</div>
+    <div class="counter">
+      <div><strong id="days">0</strong><span>يوم</span></div>
+      <div><strong id="hours">00</strong><span>ساعة</span></div>
+      <div><strong id="minutes">00</strong><span>دقيقة</span></div>
+    </div>
+    <div style="text-align:center;color:var(--muted);font-size:13px">كل لحظة حلوة تستاهل تفضل في الذاكرة ❤️</div>
+    <div class="cat-guide">
+      <div class="cat-face">🐈</div>
+      <p>مريم سمير: التاريخ ده اتحفر في المملكة خلاص! ممنوع حد ينساه 😌❤️</p>
+    </div>
+    <div style="text-align:center;margin-top:25px">
+      <button class="primary-btn" onclick="go('music')">اسمعي أغنيتنا 🎵</button>
+    </div>
+  </div>
+</section>
+
+<section id="music" class="section hidden">
+  <div class="panel">
+    <div class="eyebrow">THE ROYAL SOUNDTRACK</div>
+    <h2>OUR SONG 🎵</h2>
+    <p style="text-align:center">في كل حكاية لحن بيفضل فاكرنا بيها… وده مكان أغنيتنا في المملكة.</p>
+    <div class="audio-panel">
+      <div id="disc" class="disc">♫</div>
+      <div class="eyebrow">A SONG FOR BATTY</div>
+      <h3 style="color:var(--gold2);font:600 28px 'Cormorant Garamond',serif">Our Special Song</h3>
+      <p>اضغطي تشغيل علشان تسمعي الأغنية ❤️</p>
+      <button id="playSong" class="primary-btn" onclick="toggleSong()">▶ تشغيل الأغنية</button>
+      <button class="ghost-btn" onclick="openSong()" style="margin:8px">فتح على YouTube ↗</button>
+      <div id="video" class="video-wrap hidden"></div>
+      <p style="font-size:12px;margin:15px 0 0;color:var(--muted)">لو المشغل ما اشتغلش، افتحي الأغنية على YouTube. بعض الهواتف بتحتاج فتحها من هناك.</p>
+    </div>
+    <div class="cat-guide">
+      <div class="cat-face">🐈</div>
+      <p>مريم سمير: الموسيقى دي للمملكة بس! يلا نسمعها 🎶👑</p>
+    </div>
+    <div style="text-align:center;margin-top:25px">
+      <button class="primary-btn" onclick="go('letter')">إلى الرسالة الأخيرة ❤️</button>
+    </div>
+  </div>
+</section>
+
+<section id="letter" class="section hidden">
+  <div class="panel letter">
+    <div class="eyebrow" style="text-align:center">THE FINAL CHAPTER</div>
+    <h2 style="text-align:center">رسالة إلى بطتي ❤️</h2>
+    <div class="ornament" style="text-align:center">✦ ♛ ✦</div>
+    <p>يا بطتي، يا أجمل وأغلى حاجة في الحكاية دي كلها ❤️</p>
+    <p>أنا مهما قلتلك بحبك، ومهما فضلت أكرر الكلمة دي لحد بكرة، مش هقدر أوصف حتى جزء صغير من اللي جوايا. إنتِ بقيتي جزء من تفاصيل يومي، ومن الحاجات اللي بحب أشاركها معاكي، سواء كانت حاجة كبيرة أو حتى موقف صغير حصل في يومي.</p>
+    <p>بحب ضحكتك، وطريقتك، وهزارك، وتفاصيلك اللي يمكن إنتِ نفسك متاخديش بالك منها. بحب اللحظات العادية اللي بتبقى مميزة لمجرد إنك موجودة فيها.</p>
+    <p>إنتِ ليكي مكانة كبيرة عندي، وحتى لو اختلفنا أو حصل بينا زعل، ده مش بيغيّر قد إيه إنتِ غالية. نفسي دايمًا نفهم بعض ونسمع بعض، ونقدر نعدّي أي خلاف بهدوء واحترام.</p>
+    <p>وحقك عليا يا بطتي لو في يوم زعلتك أو ضايقتك من غير ما أقصد. أنا عارف إن الكلام لوحده مش كفاية، والأهم إن الواحد يحاول يتعلم من غلطه ويكون أحسن في تعامله.</p>
+    <p>نفسي أكون دايمًا مصدر دعم وتشجيع ليكي، وأفرح بنجاحك وأشوفك بتوصلي لكل حاجة بتحلمي بيها. وإنتِ كمان تستاهلي كل خير، وتستاهلي تقدّري نفسك وأحلامك وما تقلليش أبدًا من أي حاجة نفسك تحققيها.</p>
+    <p>أتمنى نفضل محافظين على الحكاية الحلوة دي، ونحقق أحلامنا، ونصنع ذكريات كتير نفتكرها ونبتسم. وكل ركن في المملكة دي معمول علشان يوصلك جزء من الكلام اللي ساعات بعجز أقوله.</p>
+    <p>شكرًا إنك بطتي، وشكرًا على كل لحظة حلوة. ربنا يفرّح قلبك ويكتبلك الخير في كل خطوة، وربنا يخلينا دايمًا سبب فرحة ودعم لبعض.</p>
+    <p style="text-align:center;color:var(--gold2)">بحبك يا بطتي ❤️</p>
+    <div class="signature">19 APRIL · FOREVER A BEAUTIFUL STORY</div>
+    <div style="text-align:center;margin-top:35px"><button class="ghost-btn" onclick="go('home')">العودة إلى المملكة ♛</button></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  MARYAM'S KINGDOM · A WORLD MADE WITH LOVE<br>
+  صُنعت بمحبة ❤️
+</footer>
+</div>
+
+<div id="toast"></div>
+
 <script>
-const sections=['gate','kingdom','palace','garden','memory','music','letter'];
-function show(id){sections.forEach(s=>document.getElementById(s).classList.toggle('hidden',s!==id));window.scrollTo({top:0,behavior:'smooth'});}
-document.getElementById('enter').addEventListener('click',()=>{const v=document.getElementById('password').value;if(v==='Batty123'){show('kingdom')}else{document.getElementById('gateMsg').textContent='كلمة السر مش صحيحة، حاولي تاني يا ملكة ❤️'}});
-document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('enter').click()});
-document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
-function updateCounter(){const start=new Date('2026-04-19T00:00:00');let diff=Math.max(0,Date.now()-start.getTime());const d=Math.floor(diff/86400000);diff%=86400000;const h=Math.floor(diff/3600000);diff%=3600000;const m=Math.floor(diff/60000);const s=Math.floor((diff%60000)/1000);[['days',d],['hours',h],['minutes',m],['seconds',s]].forEach(([id,n])=>document.getElementById(id).textContent=String(n).padStart(2,'0'));}updateCounter();setInterval(updateCounter,1000);
-const frame=document.getElementById('videoFrame');document.getElementById('playSong').addEventListener('click',()=>{frame.classList.remove('hidden');frame.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/SKfi0V8NRhQ?autoplay=1&rel=0" title="Royal soundtrack" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';});document.getElementById('stopSong').addEventListener('click',()=>{frame.innerHTML='';frame.classList.add('hidden')});
-</script></body></html>
+const PASSWORD = "Batty123";
+const SONG_ID = "SKfi0V8NRhQ";
+
+function unlock(){
+  const value=document.getElementById("password").value;
+  if(value===PASSWORD){
+    document.getElementById("gate").style.display="none";
+    document.getElementById("world").style.display="block";
+    window.scrollTo(0,0);
+    hearts();
+  }else{
+    document.getElementById("error").textContent="كلمة السر مش صحيحة، حاولي تاني ❤️";
+  }
+}
+document.getElementById("password").addEventListener("keydown",e=>{
+  if(e.key==="Enter")unlock();
+});
+
+function go(id,button){
+  document.querySelectorAll("main .section").forEach(s=>s.classList.add("hidden"));
+  const target=document.getElementById(id);
+  if(target)target.classList.remove("hidden");
+  document.querySelectorAll(".menu button").forEach(b=>b.classList.remove("active"));
+  if(button)button.classList.add("active");
+  else{
+    const match=[...document.querySelectorAll(".menu button")].find(b=>b.getAttribute("onclick")?.includes("'"+id+"'"));
+    if(match)match.classList.add("active");
+  }
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(id==="home")hearts();
+}
+
+const flowerMessages=[
+  "بحب ضحكتك، وبحب التفاصيل الصغيرة اللي يمكن إنتِ متاخديش بالك منها. ❤️",
+  "وجودك بيخلّي الأيام العادية ليها معنى مختلف. 🌷",
+  "مهما كتبت ومهما قلت، هيفضل جوايا كلام كتير نفسي أوصلهولك. 🌹"
+];
+function flowerMessage(i){
+  document.getElementById("flowerText").textContent=flowerMessages[i];
+  hearts();
+}
+
+function toggleSong(){
+  const box=document.getElementById("video");
+  const button=document.getElementById("playSong");
+  const disc=document.getElementById("disc");
+  if(box.classList.contains("hidden")){
+    box.classList.remove("hidden");
+    box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+SONG_ID+'?autoplay=1&rel=0" title="Our Special Song" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    button.textContent="إيقاف / إخفاء المشغل";
+    disc.classList.add("playing");
+  }else{
+    box.innerHTML="";
+    box.classList.add("hidden");
+    button.textContent="▶ تشغيل الأغنية";
+    disc.classList.remove("playing");
+  }
+}
+function openSong(){
+  window.open("https://youtu.be/"+SONG_ID,"_blank","noopener");
+}
+
+function updateCounter(){
+  const start=new Date("2026-04-19T00:00:00");
+  const now=new Date();
+  let diff=Math.max(0,now-start);
+  const days=Math.floor(diff/86400000);
+  const hours=Math.floor((diff%86400000)/3600000);
+  const minutes=Math.floor((diff%3600000)/60000);
+  document.getElementById("days").textContent=days;
+  document.getElementById("hours").textContent=String(hours).padStart(2,"0");
+  document.getElementById("minutes").textContent=String(minutes).padStart(2,"0");
+}
+updateCounter();
+setInterval(updateCounter,30000);
+
+function hearts(){
+  const symbols=["♡","✦","♥","🌸"];
+  for(let i=0;i<9;i++){
+    const el=document.createElement("span");
+    el.className="float-heart";
+    el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    el.style.left=Math.random()*100+"vw";
+    el.style.fontSize=(15+Math.random()*18)+"px";
+    el.style.animationDuration=(4+Math.random()*4)+"s";
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),8500);
+  }
+}
+function showToast(message){
+  const toast=document.getElementById("toast");
+  toast.textContent=message;
+  toast.classList.add("show");
+  setTimeout(()=>toast.classList.remove("show"),2500);
+}
+</script>
+</body>
+</html>
